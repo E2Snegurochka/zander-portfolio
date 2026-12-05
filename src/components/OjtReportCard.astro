@@ -24,10 +24,10 @@ const {
 } = Astro.props;
 ---
 
-<div class="ark-ojt-card ark-chamfer-box ark-reticle">
+<div class="ark-ojt-card ark-chamfer-box">
   <div class="ark-ojt-header">
     <div class="ark-ojt-meta-top">
-      <span class="ark-pill ark-pill-amber">OJT DEPLOYMENT // {hoursTotal} HOURS</span>
+      <span class="ark-pill ark-pill-amber">INTERNSHIP RECORD • {hoursTotal} HOURS</span>
       <span class="ark-ojt-period">{period}</span>
     </div>
     <h3 class="ark-ojt-title">
@@ -35,7 +35,7 @@ const {
     </h3>
     <div class="ark-ojt-sub">
       <span class="ark-ojt-company">{company}</span>
-      <span class="ark-ojt-role">[{role}]</span>
+      <span class="ark-ojt-role">• {role}</span>
       <span class="ark-ojt-loc">({location})</span>
     </div>
   </div>
@@ -59,7 +59,7 @@ const {
 
   <div class="ark-ojt-actions">
     <a href={`/ojt/${slug}`} class="ark-btn">
-      <i class="fa-solid fa-file-contract"></i> VIEW FULL FIELD REPORT
+      <i class="fa-solid fa-file-contract"></i> VIEW FULL REPORT
     </a>
   </div>
 </div>
@@ -81,7 +81,7 @@ const {
 
   .ark-ojt-period {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     color: var(--ark-text-muted);
   }
 
@@ -127,6 +127,7 @@ const {
     gap: 12px;
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-subtle);
+    border-radius: 8px;
     padding: 16px;
     margin-bottom: 20px;
   }

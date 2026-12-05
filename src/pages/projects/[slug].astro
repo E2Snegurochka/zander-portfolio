@@ -18,18 +18,18 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<BaseLayout title={`${project.data.operationCode} // ${project.data.title}`}>
+<BaseLayout title={project.data.title}>
   <div class="container ark-case-study-container">
-    <!-- Top Return Action Bar -->
+    <!-- Top Return Bar -->
     <div class="ark-back-bar">
       <a href="/projects" class="ark-btn-secondary ark-back-btn">
-        <i class="fa-solid fa-arrow-left"></i> BACK TO OPERATIONS ARCHIVE
+        <i class="fa-solid fa-arrow-left"></i> BACK TO PROJECTS
       </a>
       <span class="ark-pill ark-pill-yellow">{project.data.operationCode}</span>
     </div>
 
     <!-- Case Study Header Panel -->
-    <div class="ark-study-header ark-chamfer-box ark-reticle ark-reveal">
+    <div class="ark-study-header ark-chamfer-box ark-reveal">
       <span class="ark-study-category">{project.data.category}</span>
       <h1 class="ark-study-title">{project.data.title}</h1>
       <p class="ark-study-tagline">{project.data.tagline}</p>
@@ -43,19 +43,19 @@ const { Content } = await render(project);
             <img src={project.data.coverImage} alt={project.data.title} class="ark-study-img" />
           )}
           <div class="ark-media-overlay-tag">
-            <span>TACTICAL ARTIFACT RECORD // {project.data.operationCode}</span>
+            <span>PROJECT PREVIEW • {project.data.title.toUpperCase()}</span>
           </div>
         </div>
       )}
 
-      <!-- Meta Grid -->
+      <!-- Tech Stack Meta -->
       <div class="ark-study-meta-grid">
         <div class="ark-meta-col">
-          <span class="ark-meta-label">CLEARANCE PROTOCOL</span>
-          <span class="ark-meta-val">{project.data.clearanceLevel}</span>
+          <span class="ark-meta-label">CATEGORY</span>
+          <span class="ark-meta-val">{project.data.category}</span>
         </div>
         <div class="ark-meta-col">
-          <span class="ark-meta-label">TECH STACK / ARTIFACTS</span>
+          <span class="ark-meta-label">TECH STACK & TOOLS</span>
           <div class="ark-meta-pills">
             {project.data.techStack.map(t => (
               <span class="ark-pill">{t}</span>
@@ -65,13 +65,13 @@ const { Content } = await render(project);
       </div>
 
       <!-- Action Buttons -->
-      <div class="ark-study-actions">
-        {project.data.liveDemoUrl && (
+      {project.data.liveDemoUrl && (
+        <div class="ark-study-actions">
           <a href={project.data.liveDemoUrl} target="_blank" rel="noopener noreferrer" class="ark-btn">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> LAUNCH LIVE APPLICATION
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN LIVE DEMO
           </a>
-        )}
-      </div>
+        </div>
+      )}
     </div>
 
     <!-- Main Case Study Content -->
@@ -81,7 +81,7 @@ const { Content } = await render(project);
       <!-- Bottom Return Button -->
       <div class="ark-bottom-nav">
         <a href="/projects" class="ark-btn-secondary ark-back-btn">
-          <i class="fa-solid fa-arrow-left"></i> BACK TO OPERATIONS ARCHIVE
+          <i class="fa-solid fa-arrow-left"></i> BACK TO PROJECTS
         </a>
       </div>
     </article>
@@ -97,16 +97,17 @@ const { Content } = await render(project);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 24px;
   }
 
   .ark-back-btn {
-    padding: 12px 22px;
-    font-size: 0.92rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
     border-color: var(--ark-yellow);
-    color: var(--ark-yellow);
+    color: var(--ark-amber);
     background: var(--ark-bg-surface);
     display: inline-flex;
     align-items: center;
@@ -116,9 +117,9 @@ const { Content } = await render(project);
 
   .ark-back-btn:hover {
     background: var(--ark-yellow);
-    color: var(--ark-bg-base);
-    box-shadow: 0 0 20px var(--ark-yellow-glow);
-    transform: translateX(-4px);
+    color: #0b0f17;
+    box-shadow: 0 4px 16px var(--ark-yellow-glow);
+    transform: translateX(-3px);
   }
 
   .ark-study-header {
@@ -129,9 +130,9 @@ const { Content } = await render(project);
 
   .ark-study-category {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     color: var(--ark-cyan);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     display: block;
     margin-bottom: 8px;
@@ -139,7 +140,7 @@ const { Content } = await render(project);
 
   .ark-study-title {
     font-family: var(--font-heading);
-    font-size: 2.4rem;
+    font-size: 2.3rem;
     font-weight: 700;
     color: var(--ark-text-bright);
     line-height: 1.15;
@@ -148,7 +149,7 @@ const { Content } = await render(project);
   }
 
   .ark-study-tagline {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     color: var(--ark-text-body);
     margin-bottom: 24px;
     line-height: 1.6;
@@ -159,6 +160,7 @@ const { Content } = await render(project);
     width: 100%;
     margin-bottom: 28px;
     border: 1px solid var(--ark-border-mid);
+    border-radius: 8px;
     background: var(--ark-bg-base);
     overflow: hidden;
   }
@@ -172,22 +174,18 @@ const { Content } = await render(project);
   }
 
   .ark-media-overlay-tag {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(10, 11, 14, 0.85);
+    background: rgba(11, 15, 23, 0.9);
     border-top: 1px solid var(--ark-border-subtle);
-    padding: 6px 12px;
+    padding: 7px 14px;
     font-family: var(--font-mono);
-    font-size: 0.65rem;
-    color: var(--ark-yellow);
-    letter-spacing: 0.08em;
+    font-size: 0.68rem;
+    color: var(--ark-amber);
+    letter-spacing: 0.06em;
   }
 
   .ark-study-meta-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
     padding: 18px 0;
     border-top: 1px solid var(--ark-border-subtle);
@@ -198,7 +196,7 @@ const { Content } = await render(project);
   .ark-meta-col {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
   }
 
   .ark-meta-label {
@@ -210,15 +208,15 @@ const { Content } = await render(project);
 
   .ark-meta-val {
     font-family: var(--font-heading);
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: var(--ark-yellow);
+    color: var(--ark-amber);
   }
 
   .ark-meta-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 6px;
   }
 
   .ark-study-actions {
@@ -237,20 +235,24 @@ const { Content } = await render(project);
 
   .ark-study-body :global(h2) {
     font-family: var(--font-heading);
-    font-size: 1.6rem;
+    font-size: 1.55rem;
     font-weight: 700;
     color: var(--ark-text-bright);
-    margin: 32px 0 16px;
+    margin: 28px 0 14px;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--ark-border-subtle);
     text-transform: uppercase;
+  }
+
+  .ark-study-body :global(h2:first-child) {
+    margin-top: 0;
   }
 
   .ark-study-body :global(h3) {
     font-family: var(--font-heading);
     font-size: 1.25rem;
     font-weight: 700;
-    color: var(--ark-yellow);
+    color: var(--ark-amber);
     margin: 24px 0 12px;
   }
 
@@ -265,14 +267,16 @@ const { Content } = await render(project);
 
   .ark-study-body :global(li) {
     margin-bottom: 8px;
+    list-style-type: disc;
   }
 
   .ark-study-body :global(pre) {
     background: var(--ark-bg-base);
     border: 1px solid var(--ark-border-mid);
+    border-radius: 6px;
     padding: 16px;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--ark-text-bright);
     overflow-x: auto;
     margin: 20px 0;
@@ -282,10 +286,11 @@ const { Content } = await render(project);
     max-width: 100%;
     height: auto;
     border: 1px solid var(--ark-border-mid);
+    border-radius: 6px;
     background: #000;
     margin: 20px 0 8px;
     display: block;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
   }
 
   .ark-study-body :global(em) {
@@ -298,8 +303,17 @@ const { Content } = await render(project);
   }
 
   .ark-bottom-nav {
-    margin-top: 40px;
+    margin-top: 36px;
     padding-top: 24px;
     border-top: 1px solid var(--ark-border-subtle);
+  }
+
+  @media (max-width: 600px) {
+    .ark-study-header, .ark-study-body {
+      padding: 22px 18px;
+    }
+    .ark-study-title {
+      font-size: 1.8rem;
+    }
   }
 </style>

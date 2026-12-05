@@ -1,0 +1,609 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const activePalette = [
+  { name: "Base Canvas", varName: "--ark-bg-base", hex: "#0b0f17", role: "Primary page background & deep navy-slate substrate" },
+  { name: "Surface Elevated", varName: "--ark-bg-surface", hex: "#111827", role: "Nested panels, inputs, and secondary containers" },
+  { name: "Card Surface", varName: "--ark-bg-card", hex: "#161f30", role: "Interactive cards & case study containers" },
+  { name: "Warm Amber Gold", varName: "--ark-yellow", hex: "#f59e0b", role: "Primary CTAs, active tabs, and highlights" },
+  { name: "Bright Amber", varName: "--ark-amber", hex: "#fbbf24", role: "Hover state, stat numbers, and warm accents" },
+  { name: "Crisp Sky Blue", varName: "--ark-cyan", hex: "#38bdf8", role: "Secondary metadata, AI tooling accents, links" },
+  { name: "Heading White", varName: "--ark-text-bright", hex: "#f8fafc", role: "High-contrast primary titles and headings" },
+  { name: "Body Slate", varName: "--ark-text-body", hex: "#cbd5e1", role: "Readable body copy and descriptions" },
+  { name: "Success Green", varName: "--ark-success-green", hex: "#10b981", role: "Availability indicator & verification state" }
+];
+
+const olfuPalette = [
+  { name: "OLFU Forest Green", hex: "#0b4624", role: "Company profile main card backdrop" },
+  { name: "OLFU Accent Green", hex: "#228b22", role: "Company profile border & badge highlights" },
+  { name: "OLFU Soft Mint Card", hex: "#f8fbf9", role: "High-contrast reading panels inside OLFU block" },
+  { name: "OLFU Dark Leaf Ink", hex: "#143321", role: "Body text & headers inside OLFU panels" }
+];
+
+const zzzPalette = [
+  { name: "CRT Dark Slate", hex: "#0B0E14", role: "Base screen canvas preserving CRT scanline contrast" },
+  { name: "Inter-Knot Panel Gray", hex: "#161B22", role: "Forum threads, message tiles, and UI cards" },
+  { name: "Phosphor Acid Lime", hex: "#76FF03", role: "Terminal text, active states, hacker motif glow" },
+  { name: "Cyber Neon Orange", hex: "#FF7A00", role: "Primary Random Play CTAs & highlight buttons" },
+  { name: "Electric Cyan", hex: "#00F0FF", role: "Secondary telemetry & camcorder HUD indicators" },
+  { name: "Alert Red", hex: "#FF3B30", role: "Locked states, error warnings & system alerts" }
+];
+---
+
+<BaseLayout title="Design System & Art Bible">
+  <div class="container ab-container">
+    <div class="ark-header-bar">
+      <span class="ark-header-code">ART BIBLE // SYSTEM DOCS</span>
+      <h1 class="ark-header-title">PORTFOLIO VISUAL DESIGN SYSTEM & ART BIBLE</h1>
+      <div class="ark-hazard-line"></div>
+    </div>
+
+    <!-- Intro -->
+    <section class="ab-intro ark-chamfer-box">
+      <div class="ab-intro-top">
+        <span class="ark-pill ark-pill-amber">HIDDEN ARCHIVE • FOOTER EASTER EGG</span>
+        <span class="ark-pill ark-pill-cyan">STACK: ASTRO 5 + VANILLA CSS TOKENS</span>
+      </div>
+      <h2>Design Philosophy & Visual Evolution</h2>
+      <p>
+        This Art Bible documents every visual token, typographic choice, UI component, and design evolution used across
+        the portfolio — starting from its original tactical geometric layout, refined into the current clean&nbsp;<strong>Deep Slate, Warm Amber &amp; Sky Blue</strong> interactive system, alongside our institutional&nbsp;<strong>OLFU</strong>&nbsp;theme block and planned future&nbsp;<strong>Zenless Zone Zero (ZZZ)</strong> research board.
+      </p>
+    </section>
+
+    <!-- 1. Brand Identity & Monogram -->
+    <section class="ab-section">
+      <div class="ark-header-bar">
+        <span class="ark-header-code">01 // IDENTITY</span>
+        <h2 class="ark-header-title">ZRV MONOGRAM & FAVICON SPEC</h2>
+        <div class="ark-hazard-line"></div>
+      </div>
+
+      <div class="ab-identity-grid">
+        <div class="ab-logo-showcase ark-chamfer-box">
+          <img src="/favicon.svg" alt="ZRV Tactical Octagon Favicon" class="ab-favicon-large" />
+          <div class="ab-logo-meta">
+            <h3>ZRV Custom Geometric Monogram</h3>
+            <p>
+              Constructed as an octagon badge representing <strong>Zander Rhoi Villanueva</strong>: 
+              <strong>Z</strong> in Warm Gold, <strong>R</strong> in Crisp White, and <strong>V</strong> in Cyan.
+              Built cleanly in vector SVG (<code class="ab-code">/favicon.svg</code>) with a raster fallback (<code class="ab-code">/favicon.png</code>).
+            </p>
+          </div>
+        </div>
+
+        <div class="ab-evolution-card ark-chamfer-box">
+          <h3>Design Evolution Summary</h3>
+          <ul class="ab-list">
+            <li><strong>Phase A (Initial Redesign):</strong> Inspired by Arknights: Endfield — heavy neon <code class="ab-code">#ffe600</code> + <code class="ab-code">#00f0ff</code>, chamfered clip-paths, corner reticles, scanlines, and roleplay labels.</li>
+            <li><strong>Phase B (Current System):</strong> Simplified &amp; interactive — smoothed corners (<code class="ab-code">10px</code> radius), balanced Warm Amber + Sky Blue on Deep Slate, cursor-tracking radial card spotlights, live search filters, and clear professional naming.</li>
+            <li><strong>Institutional Exception:</strong> OLFU Company Profile section dynamically switches to university Forest Green & Crisp White exclusively within its container.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Current Active Palette -->
+    <section class="ab-section">
+      <div class="ark-header-bar">
+        <span class="ark-header-code">02 // COLORS</span>
+        <h2 class="ark-header-title">ACTIVE PORTFOLIO COLOR PALETTE</h2>
+        <div class="ark-hazard-line"></div>
+      </div>
+      <p class="ab-helper-text"><i class="fa-regular fa-hand-pointer"></i> Click any color card to copy its hex value.</p>
+
+      <div class="ab-swatch-grid">
+        {activePalette.map(c => (
+          <button type="button" class="ab-swatch-card ark-chamfer-box js-copy-hex" data-hex={c.hex}>
+            <div class="ab-swatch-color" style={`background: ${c.hex};`}></div>
+            <div class="ab-swatch-info">
+              <div class="ab-swatch-top">
+                <span class="ab-swatch-name">{c.name}</span>
+                <span class="ab-swatch-hex">{c.hex}</span>
+              </div>
+              <span class="ab-swatch-var">{c.varName}</span>
+              <p class="ab-swatch-role">{c.role}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <h3 class="ab-sub-heading">OLFU Institutional Section Palette (OJT Company Profile Only)</h3>
+      <div class="ab-swatch-grid">
+        {olfuPalette.map(c => (
+          <button type="button" class="ab-swatch-card ark-chamfer-box js-copy-hex" data-hex={c.hex}>
+            <div class="ab-swatch-color" style={`background: ${c.hex};`}></div>
+            <div class="ab-swatch-info">
+              <div class="ab-swatch-top">
+                <span class="ab-swatch-name">{c.name}</span>
+                <span class="ab-swatch-hex">{c.hex}</span>
+              </div>
+              <p class="ab-swatch-role">{c.role}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. Typography System -->
+    <section class="ab-section">
+      <div class="ark-header-bar">
+        <span class="ark-header-code">03 // TYPOGRAPHY</span>
+        <h2 class="ark-header-title">FONT HIERARCHY & SCALE</h2>
+        <div class="ark-hazard-line"></div>
+      </div>
+
+      <div class="ab-type-grid">
+        <div class="ab-type-card ark-chamfer-box">
+          <span class="ark-pill ark-pill-amber">DISPLAY // BARLOW CONDENSED (800)</span>
+          <p class="ab-specimen-display">ZANDER RHOI VILLANUEVA</p>
+          <p class="ab-type-note">Used for hero display titles, section banners, and key metric numerals.</p>
+        </div>
+        <div class="ab-type-card ark-chamfer-box">
+          <span class="ark-pill ark-pill-cyan">HEADINGS // RAJDHANI (700)</span>
+          <p class="ab-specimen-heading">TECHNICAL SKILLS, CASE STUDIES & UI BUTTONS</p>
+          <p class="ab-type-note">Structured geometric feel for card titles, category headings, and navigation items.</p>
+        </div>
+        <div class="ab-type-card ark-chamfer-box">
+          <span class="ark-pill">METADATA // SHARE TECH MONO</span>
+          <p class="ab-specimen-mono">PROJECT 01 • BSIT 3-8 • 486 CERTIFIED HOURS • VALENZUELA, PH</p>
+          <p class="ab-type-note">Used for badges, timestamps, EDTR tabular logs, and section prefixes.</p>
+        </div>
+        <div class="ab-type-card ark-chamfer-box">
+          <span class="ark-pill">BODY // INTER (400–600)</span>
+          <p class="ab-specimen-body">Clean, neutral sans-serif optimized for long-form case studies, OJT weekly summaries, and accessible WCAG AA+ readability.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Components & Motion -->
+    <section class="ab-section">
+      <div class="ark-header-bar">
+        <span class="ark-header-code">04 // COMPONENTS</span>
+        <h2 class="ark-header-title">INTERACTIVE UI & MOTION SPECIMENS</h2>
+        <div class="ark-hazard-line"></div>
+      </div>
+
+      <div class="ab-comp-panel ark-chamfer-box">
+        <div class="ab-comp-row">
+          <button type="button" class="ark-btn"><i class="fa-solid fa-bolt"></i> Primary Action Button</button>
+          <button type="button" class="ark-btn-secondary"><i class="fa-solid fa-eye"></i> Secondary Preview Button</button>
+          <span class="ark-pill ark-pill-amber">Amber Tag</span>
+          <span class="ark-pill ark-pill-cyan">Sky Tag</span>
+          <span class="ab-status-pill"><span class="ark-status-dot"></span> Live Indicator</span>
+        </div>
+        <p class="ab-type-note" style="margin-top: 16px;">
+          Interactive surface behaviors include cursor-tracking radial gradient spotlights (<code class="ab-code">--mx</code> / <code class="ab-code">--my</code> CSS custom properties), 
+          smooth <code class="ab-code">0.24s cubic-bezier(0.16, 1, 0.3, 1)</code> lift transitions, read-only PDF/Image modal viewers (<code class="ab-code">#toolbar=0</code>), 
+          and real-time client-side category/search filtering.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Planned Future Direction: Zenless Zone Zero (ZZZ) Study -->
+    <section class="ab-section ab-zzz-board">
+      <div class="ark-header-bar">
+        <span class="ark-header-code" style="background: #76FF03; color: #0B0E14;">05 // PLANNED CONCEPT</span>
+        <h2 class="ark-header-title">PLANNED ZZZ (ZENLESS ZONE ZERO) DESIGN RESEARCH</h2>
+        <div class="ark-hazard-line" style="background: linear-gradient(90deg, #76FF03, #FF7A00, transparent);"></div>
+      </div>
+
+      <div class="ab-zzz-banner">
+        <div class="ab-zzz-top-row">
+          <span class="ab-zzz-badge-lime">INTER-KNOT // RESEARCH CONCEPT (NOT YET APPLIED)</span>
+          <span class="ab-zzz-badge-orange">RETRO CRT & 90s STREET-POP</span>
+        </div>
+        <p class="ab-zzz-desc">
+          Planned exploratory direction inspired by <em>Zenless Zone Zero</em>: diegetic "device-within-a-device" framing 
+          resembling CRT monitors, VHS camcorder overlays, halftone sticker typography, and the Inter-Knot underground board. 
+          Below is a live color and motif reference board reserved for future theme experiments or skin toggles.
+        </p>
+
+        <div class="ab-swatch-grid">
+          {zzzPalette.map(c => (
+            <button type="button" class="ab-swatch-card ab-zzz-card js-copy-hex" data-hex={c.hex}>
+              <div class="ab-swatch-color" style={`background: ${c.hex};`}></div>
+              <div class="ab-swatch-info">
+                <div class="ab-swatch-top">
+                  <span class="ab-swatch-name">{c.name}</span>
+                  <span class="ab-swatch-hex" style={`color: ${c.hex === '#0B0E14' || c.hex === '#161B22' ? '#E6EDF3' : c.hex}`}>{c.hex}</span>
+                </div>
+                <p class="ab-swatch-role">{c.role}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div class="ab-zzz-motifs">
+          <div class="ab-zzz-motif-box">
+            <h4><i class="fa-solid fa-tv"></i> TV Mode Grid Concept</h4>
+            <p>Abstracted CRT television screen tiles acting as interactive navigation nodes with channel-switch transitions.</p>
+          </div>
+          <div class="ab-zzz-motif-box">
+            <h4><i class="fa-solid fa-tape"></i> Kinetic Marquees & VHS Timestamps</h4>
+            <p>Bold tracked stenciled headers paired with monospace recording counters (<code class="ab-code">REC 00:15:00</code>) and halftone dot textures.</p>
+          </div>
+          <div class="ab-zzz-motif-box">
+            <h4><i class="fa-solid fa-comments"></i> Inter-Knot Forum Cards</h4>
+            <p>Dark slate containers (`#161B22`) punctuated by high-contrast Acid Lime (`#76FF03`) and Neon Orange (`#FF7A00`) CTAs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast notification for hex copy -->
+  <div id="ab-copy-toast" class="ab-toast">Copied hex code!</div>
+</BaseLayout>
+
+<script>
+  const copyCards = document.querySelectorAll('.js-copy-hex');
+  const toast = document.getElementById('ab-copy-toast');
+  let toastTimeout: ReturnType<typeof setTimeout> | null = null;
+
+  copyCards.forEach(card => {
+    card.addEventListener('click', async () => {
+      const hex = card.getAttribute('data-hex');
+      if (!hex) return;
+      try {
+        await navigator.clipboard.writeText(hex);
+      } catch {}
+      if (toast) {
+        toast.textContent = `Copied ${hex} to clipboard`;
+        toast.classList.add('show');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+    });
+  });
+</script>
+
+<style>
+  .ab-intro {
+    padding: 30px;
+    margin-bottom: 40px;
+  }
+
+  .ab-intro-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .ab-intro h2 {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    color: var(--ark-text-bright);
+    margin-bottom: 8px;
+  }
+
+  .ab-intro p {
+    font-size: 0.94rem;
+    color: var(--ark-text-body);
+    line-height: 1.7;
+  }
+
+  .ab-section {
+    margin-bottom: 48px;
+  }
+
+  .ab-identity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .ab-logo-showcase {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .ab-favicon-large {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+  }
+
+  .ab-logo-meta h3, .ab-evolution-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--ark-text-bright);
+    margin-bottom: 8px;
+  }
+
+  .ab-logo-meta p {
+    font-size: 0.86rem;
+    color: var(--ark-text-body);
+    line-height: 1.6;
+  }
+
+  .ab-code {
+    font-family: var(--font-mono);
+    background: var(--ark-bg-surface);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--ark-amber);
+    font-size: 0.82em;
+  }
+
+  .ab-evolution-card {
+    padding: 24px;
+  }
+
+  .ab-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--ark-text-body);
+  }
+
+  .ab-helper-text {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ark-text-muted);
+    margin-bottom: 14px;
+  }
+
+  .ab-sub-heading {
+    font-family: var(--font-heading);
+    font-size: 1.18rem;
+    color: var(--ark-text-bright);
+    margin: 26px 0 14px;
+    text-transform: uppercase;
+  }
+
+  .ab-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+  }
+
+  .ab-swatch-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .ab-swatch-color {
+    width: 100%;
+    height: 58px;
+    border-bottom: 1px solid var(--ark-border-subtle);
+  }
+
+  .ab-swatch-info {
+    padding: 14px;
+  }
+
+  .ab-swatch-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .ab-swatch-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--ark-text-bright);
+  }
+
+  .ab-swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ark-amber);
+  }
+
+  .ab-swatch-var {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ark-cyan);
+    margin-bottom: 6px;
+  }
+
+  .ab-swatch-role {
+    font-size: 0.78rem;
+    color: var(--ark-text-muted);
+    line-height: 1.45;
+  }
+
+  .ab-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .ab-type-card {
+    padding: 20px;
+  }
+
+  .ab-specimen-display {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--ark-text-bright);
+    margin: 10px 0 6px;
+    line-height: 1.05;
+  }
+
+  .ab-specimen-heading {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ark-amber);
+    margin: 10px 0 6px;
+  }
+
+  .ab-specimen-mono {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--ark-cyan);
+    margin: 10px 0 6px;
+  }
+
+  .ab-specimen-body {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--ark-text-body);
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  .ab-type-note {
+    font-size: 0.8rem;
+    color: var(--ark-text-muted);
+    line-height: 1.5;
+  }
+
+  .ab-comp-panel {
+    padding: 24px;
+  }
+
+  .ab-comp-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ab-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ark-success-green);
+  }
+
+  /* Planned ZZZ Concept Board */
+  .ab-zzz-banner {
+    background: #0B0E14;
+    border: 2px solid #2D333B;
+    border-radius: 12px;
+    padding: 28px;
+    background-image: linear-gradient(rgba(118, 255, 3, 0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(118, 255, 3, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .ab-zzz-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .ab-zzz-badge-lime {
+    background: #76FF03;
+    color: #0B0E14;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .ab-zzz-badge-orange {
+    background: rgba(255, 122, 0, 0.15);
+    color: #FF7A00;
+    border: 1px solid #FF7A00;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .ab-zzz-desc {
+    font-size: 0.9rem;
+    color: #E6EDF3;
+    line-height: 1.65;
+    margin-bottom: 22px;
+    max-width: 850px;
+  }
+
+  .ab-zzz-card {
+    background: #161B22;
+    border: 1px solid #2D333B;
+    border-radius: 8px;
+    transition: var(--ark-transition);
+  }
+
+  .ab-zzz-card:hover {
+    border-color: #76FF03;
+    transform: translateY(-2px);
+  }
+
+  .ab-zzz-motifs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .ab-zzz-motif-box {
+    background: #161B22;
+    border: 1px solid #2D333B;
+    border-left: 3px solid #FF7A00;
+    border-radius: 6px;
+    padding: 16px;
+  }
+
+  .ab-zzz-motif-box h4 {
+    font-family: var(--font-heading);
+    color: #76FF03;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+
+  .ab-zzz-motif-box p {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+
+  .ab-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ark-yellow);
+    color: #0b0f17;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 10px 16px;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 99999;
+  }
+
+  .ab-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 800px) {
+    .ab-identity-grid {
+      grid-template-columns: 1fr;
+    }
+    .ab-logo-showcase {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

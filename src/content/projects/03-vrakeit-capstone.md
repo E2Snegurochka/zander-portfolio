@@ -1,6 +1,6 @@
 ---
 title: "VrakeIt Capstone Platform"
-operationCode: "OP-03 // VRAKEIT-CAPSTONE"
+operationCode: "PROJECT 03"
 tagline: "Academic capstone project engineered with comprehensive video walkthrough and system demonstrations"
 category: "Web Application"
 techStack: ["Web Development", "Database Architecture", "UI Design", "Video Walkthrough"]
@@ -10,7 +10,7 @@ coverImage: "/assets/vrakeit_walkthrough_h264.mp4"
 order: 3
 ---
 
-## 1. Mission Briefing
+## 1. Project Overview
 VrakeIt is a comprehensive academic capstone project developed to solve real-world organizational challenges. The platform features responsive web interfaces, robust backend data tracking, and an extensive walkthrough video demonstrating end-to-end user workflows.
 
 ## 2. Core Functional Modules

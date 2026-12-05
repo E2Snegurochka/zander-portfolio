@@ -1,6 +1,6 @@
 ---
 title: "VortexShift Cipher"
-operationCode: "OP-01 // CRYPTO-SHIELD"
+operationCode: "PROJECT 01"
 tagline: "A multi-layer classical cryptographic cipher combining Positional Caesar, Rail Fence, and Mirror Fold transformations"
 category: "Cryptography"
 techStack: ["Python 3", "Cryptography", "Algorithms", "CLI Architecture"]
@@ -12,7 +12,7 @@ downloadUrl: "/assets/VortexShift_Cipher.zip"
 order: 1
 ---
 
-## 1. Mission Briefing & Abstract
+## 1. Project Overview & Abstract
 The **VortexShift Cipher** is a custom multi-layer encryption scheme developed as an original contribution to the study of classical cryptographic techniques. Drawing from three foundational principles—Positional Caesar Shift, Rail Fence Transposition, and Mirror Fold—it integrates them into a compounding pipeline that dramatically resists simple frequency analysis and single-layer cryptanalysis.
 
 ## 2. Cryptographic Architecture & Pipeline

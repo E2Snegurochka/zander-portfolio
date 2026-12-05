@@ -7,7 +7,7 @@ interface Props {
 
 const { 
   title, 
-  description = "Tactical Operator Dossier of Zander Rhoi Villanueva — IT Student, Full-Stack Developer, and Network Specialist from Valenzuela, Philippines.",
+  description = "Portfolio of Zander Rhoi Villanueva — IT Student, Full-Stack Developer, and Network Specialist from Valenzuela, Philippines.",
   image = "/assets/Profile Picture Portfolio.jfif"
 } = Astro.props;
 
@@ -16,11 +16,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://zander-p
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{title} // OPERATOR DOSSIER</title>
+<title>{title} | Zander Rhoi Villanueva</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
 
-<!-- Favicon (Tactical ZRV Monogram) -->
+<!-- Favicon (ZRV Monogram) -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/favicon.png" />
@@ -28,14 +28,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://zander-p
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content={canonicalURL} />
-<meta property="og:title" content={`${title} // OPERATOR DOSSIER`} />
+<meta property="og:title" content={`${title} | Zander Rhoi Villanueva`} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={image} />
 
 <!-- Twitter / X -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={`${title} // OPERATOR DOSSIER`} />
+<meta property="twitter:title" content={`${title} | Zander Rhoi Villanueva`} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={image} />
 

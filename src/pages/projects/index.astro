@@ -6,24 +6,41 @@ import { getCollection } from 'astro:content';
 const allProjects = await getCollection('projects');
 allProjects.sort((a, b) => a.data.order - b.data.order);
 
-const categories = ['All', 'Web Application', 'Cryptography', 'System Administration', 'Game Development', 'Machine Learning'];
+const categories = ['All', 'Web Application', 'Cryptography', 'System Administration', 'Game Development', 'Machine Learning', 'Graphic Art'];
 ---
 
-<BaseLayout title="OPERATIONS ARCHIVE // PROJECTS">
+<BaseLayout title="Projects">
   <div class="container">
     <div class="ark-header-bar">
-      <span class="ark-header-code">SECTOR // 03</span>
-      <h1 class="ark-header-title">OPERATIONS & CASE STUDIES ARCHIVE</h1>
+      <span class="ark-header-code">04 // PROJECTS</span>
+      <h1 class="ark-header-title">PROJECTS & CASE STUDIES</h1>
       <div class="ark-hazard-line"></div>
     </div>
 
-    <!-- Category Filter Controls -->
-    <div class="ark-project-filters">
-      {categories.map((cat, i) => (
-        <button class={`ark-filter-btn ${i === 0 ? 'active' : ''}`} data-pfilter={cat}>
-          {cat.toUpperCase()}
-        </button>
-      ))}
+    <!-- Interactive Category Filters + Search -->
+    <div class="ark-projects-controls">
+      <div class="ark-project-filters">
+        {categories.map((cat, i) => (
+          <button class={`ark-filter-btn ${i === 0 ? 'active' : ''}`} data-pfilter={cat}>
+            {cat.toUpperCase()}
+          </button>
+        ))}
+      </div>
+
+      <div class="ark-projects-search-row">
+        <div class="ark-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input 
+            type="search" 
+            id="ark-project-search" 
+            placeholder="Search projects or tech stack (e.g. Python, Unity, Linux)..." 
+            aria-label="Search projects"
+          />
+        </div>
+        <span class="ark-pill ark-pill-cyan" id="ark-project-count">
+          SHOWING {allProjects.length} OF {allProjects.length}
+        </span>
+      </div>
     </div>
 
     <div class="ark-projects-catalog">
@@ -50,56 +67,103 @@ const categories = ['All', 'Web Application', 'Cryptography', 'System Administra
 <script>
   const filterBtns = document.querySelectorAll('.ark-project-filters .ark-filter-btn');
   const projectItems = document.querySelectorAll('.ark-project-item');
+  const searchInput = document.getElementById('ark-project-search') as HTMLInputElement | null;
+  const countBadge = document.getElementById('ark-project-count');
+  const totalCount = projectItems.length;
+
+  let activeCategory = 'All';
+
+  function filterProjects() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    projectItems.forEach(item => {
+      const el = item as HTMLElement;
+      const itemCat = el.getAttribute('data-category');
+      const text = (el.textContent || '').toLowerCase();
+
+      const matchesCat = activeCategory === 'All' || activeCategory === itemCat;
+      const matchesQuery = !query || text.includes(query);
+
+      if (matchesCat && matchesQuery) {
+        el.style.display = 'block';
+        visibleCount++;
+      } else {
+        el.style.display = 'none';
+      }
+    });
+
+    if (countBadge) {
+      countBadge.textContent = `SHOWING ${visibleCount} OF ${totalCount}`;
+    }
+  }
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      const filter = btn.getAttribute('data-pfilter');
-
-      projectItems.forEach(item => {
-        const itemCat = item.getAttribute('data-category');
-        if (filter === 'All' || filter === itemCat) {
-          (item as HTMLElement).style.display = 'block';
-        } else {
-          (item as HTMLElement).style.display = 'none';
-        }
-      });
+      activeCategory = btn.getAttribute('data-pfilter') || 'All';
+      filterProjects();
     });
   });
+
+  searchInput?.addEventListener('input', filterProjects);
 </script>
 
 <style>
+  .ark-projects-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
   .ark-project-filters {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 32px;
   }
 
-  .ark-filter-btn {
-    padding: 8px 16px;
-    font-family: var(--font-heading);
+  .ark-projects-search-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ark-search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 420px;
+    min-width: 240px;
+  }
+
+  .ark-search-wrap i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ark-text-muted);
     font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--ark-text-body);
+  }
+
+  .ark-search-wrap input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-mid);
-    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+    border-radius: 6px;
+    color: var(--ark-text-bright);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    outline: none;
     transition: var(--ark-transition);
   }
 
-  .ark-filter-btn:hover {
-    color: var(--ark-amber);
-    border-color: var(--ark-amber);
-  }
-
-  .ark-filter-btn.active {
-    background: var(--ark-amber);
-    color: var(--ark-bg-base);
-    border-color: var(--ark-amber);
+  .ark-search-wrap input:focus {
+    border-color: var(--ark-yellow);
+    box-shadow: 0 0 0 3px var(--ark-yellow-dim);
   }
 
   .ark-projects-catalog {

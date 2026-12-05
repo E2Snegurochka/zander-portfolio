@@ -5,28 +5,28 @@ const currentYear = new Date().getFullYear();
 <footer class="ark-footer">
   <div class="container ark-footer-container">
     <div class="ark-footer-info">
-      <div class="ark-footer-brand">
-        <span class="ark-brand-icon">◈</span>
-        <span class="ark-footer-title">TACTICAL OPERATIONS TERMINAL</span>
-      </div>
+      <a href="/art-bible" class="ark-footer-brand" title="Zander Rhoi Villanueva">
+        <span class="ark-footer-badge">ZRV</span>
+        <span class="ark-footer-title">ZANDER RHOI VILLANUEVA</span>
+      </a>
       <p class="ark-footer-desc">
-        Personal Engineering Dossier of Zander Rhoi Villanueva. Engineered for low-latency transmission, 
-        accessible information architecture, and technical clarity.
+        Personal portfolio of Zander Rhoi Villanueva — BS Information Technology student, full-stack web developer, 
+        and network infrastructure specialist from Valenzuela City, Philippines.
       </p>
     </div>
 
     <div class="ark-footer-links">
-      <span class="ark-footer-head">COMMUNICATION CHANNELS</span>
+      <span class="ark-footer-head">CONNECT</span>
       <div class="ark-footer-socials">
-        <a href="mailto:zhandercv@gmail.com" class="ark-social-btn" title="Direct Email Transmission">
+        <a href="mailto:zhandercv@gmail.com" class="ark-social-btn" title="Send Email">
           <i class="fa-solid fa-envelope"></i>
-          <span>EMAIL TRANSMISSION</span>
+          <span>EMAIL</span>
         </a>
-        <a href="https://github.com/ZanderOgayu" target="_blank" rel="noopener noreferrer" class="ark-social-btn" title="GitHub Codebase">
+        <a href="https://github.com/ZanderOgayu" target="_blank" rel="noopener noreferrer" class="ark-social-btn" title="GitHub Profile">
           <i class="fa-brands fa-github"></i>
           <span>GITHUB</span>
         </a>
-        <a href="https://www.facebook.com/zander.villanueva.59114" target="_blank" rel="noopener noreferrer" class="ark-social-btn" title="Facebook">
+        <a href="https://www.facebook.com/zander.villanueva.59114" target="_blank" rel="noopener noreferrer" class="ark-social-btn" title="Facebook Profile">
           <i class="fa-brands fa-facebook-f"></i>
           <span>FACEBOOK</span>
         </a>
@@ -37,10 +37,10 @@ const currentYear = new Date().getFullYear();
   <div class="ark-footer-bottom">
     <div class="container ark-footer-bottom-inner">
       <span class="ark-copyright">
-        // PROTOCOL 2026 // © {currentYear} ZANDER RHOI VILLANUEVA. ALL RIGHTS RESERVED.
+        © {currentYear} Zander Rhoi Villanueva. All rights reserved.
       </span>
       <span class="ark-security-tag">
-        SYS_STATUS: ACTIVE // DEPLOYED VIA VERCEL EDGE
+        Built with Astro • Hosted on Vercel
       </span>
     </div>
   </div>
@@ -50,40 +50,49 @@ const currentYear = new Date().getFullYear();
   .ark-footer {
     margin-top: auto;
     background: var(--ark-bg-surface);
-    border-top: 2px solid var(--ark-border-mid);
-    padding-top: 48px;
+    border-top: 1px solid var(--ark-border-mid);
+    padding-top: 44px;
     position: relative;
-  }
-
-  .ark-footer::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: var(--ark-hazard-stripes);
   }
 
   .ark-footer-container {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 40px;
-    padding-bottom: 40px;
+    padding-bottom: 36px;
   }
 
   .ark-footer-brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 12px;
+    transition: var(--ark-transition);
+  }
+
+  .ark-footer-brand:hover .ark-footer-badge {
+    background: var(--ark-cyan);
+  }
+
+  .ark-footer-brand:hover .ark-footer-title {
+    color: var(--ark-amber);
+  }
+
+  .ark-footer-badge {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #0b0f17;
+    background: var(--ark-yellow);
+    padding: 2px 7px;
+    border-radius: 4px;
   }
 
   .ark-footer-title {
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     color: var(--ark-text-bright);
   }
 
@@ -97,14 +106,14 @@ const currentYear = new Date().getFullYear();
   .ark-footer-links {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .ark-footer-head {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--ark-yellow);
-    letter-spacing: 0.1em;
+    color: var(--ark-amber);
+    letter-spacing: 0.08em;
   }
 
   .ark-footer-socials {
@@ -118,6 +127,7 @@ const currentYear = new Date().getFullYear();
     align-items: center;
     gap: 10px;
     padding: 8px 14px;
+    border-radius: 6px;
     background: var(--ark-bg-card);
     border: 1px solid var(--ark-border-subtle);
     font-family: var(--font-mono);
@@ -127,7 +137,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .ark-social-btn:hover {
-    color: var(--ark-yellow);
+    color: var(--ark-amber);
     border-color: var(--ark-yellow);
     background: var(--ark-yellow-dim);
     transform: translateX(4px);
@@ -149,15 +159,15 @@ const currentYear = new Date().getFullYear();
 
   .ark-copyright, .ark-security-tag {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     color: var(--ark-text-muted);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
   }
 
   @media (max-width: 768px) {
     .ark-footer-container {
       grid-template-columns: 1fr;
-      gap: 30px;
+      gap: 28px;
     }
   }
 </style>

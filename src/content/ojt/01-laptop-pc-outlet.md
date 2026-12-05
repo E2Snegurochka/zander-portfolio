@@ -1,7 +1,7 @@
 ---
 title: "Systems Administration & IT Infrastructure Deployment"
 company: "Our Lady of Fatima University (IT&DS)"
-period: "July 13, 2026 – October 23, 2026"
+period: "July 14, 2026 – October 23, 2026"
 role: "Systems Administration & IT Support Intern"
 location: "120 McArthur Highway, Marulas, Valenzuela City"
 hoursTotal: 486
@@ -20,12 +20,12 @@ tags: ["Systems Administration", "Network Infrastructure", "Hardware Diagnostics
 order: 1
 ---
 
-## 1. Operational Overview & Verified Placement
-From **July 13 to October 23, 2026**, I completed an intensive 15-week On-the-Job Training deployment at **Our Lady of Fatima University (OLFU) — Information Technology and Desktop Support (IT&DS)**, fulfilling a cumulative **486 verified operational hours** under the direct supervision of **Mr. Marlon A. Enriquez (System Administrator)**.
+## 1. Internship Overview & Verified Placement
+From **July 14 to October 23, 2026**, I completed an intensive 15-week On-the-Job Training internship at **Our Lady of Fatima University (OLFU) — Information Technology and Digital Services (IT&DS)**, earning a certified **486 hours** (with **516h 16m total logged across 62 duty days**) under the direct supervision of **Mr. Marlon A. Enriquez (System Administrator)**.
 
 The deployment integrated academic computer science concepts with large-scale enterprise campus IT administration, including hardware diagnosis, server rack overhauls, department-wide network printer infrastructure, structured cabling, and multi-building workstation deployments.
 
-## 2. Core Functional Responsibilities & Operations
+## 2. Core Functional Responsibilities
 
 * **Hardware Diagnostics & Thermal Overhauls:** Disassembled overheating desktop towers triggering thermal shutdowns, replaced degraded thermal compound, cleaned heatsink fins, diagnosed RAM and power supply faults, and resolved automatic OS repair loops across registrar and administrative offices.
 * **Campus-Wide LAN & Workstation Deployment:** Deployed and networked workstations across the PJP Building (2nd Floor) and Medical Building (9th Floor) to support high-volume enrollment operations. Crimped custom Cat6 Ethernet patch cables and verified switch port throughput.

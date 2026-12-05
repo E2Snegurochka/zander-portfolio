@@ -2,37 +2,40 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="TRANSMISSION CHANNEL // CONTACT">
+<BaseLayout title="Contact">
   <div class="container ark-contact-container">
     <div class="ark-header-bar">
-      <span class="ark-header-code">COMMS // 06</span>
-      <h1 class="ark-header-title">SECURE TRANSMISSION CHANNEL</h1>
+      <span class="ark-header-code">07 // CONTACT</span>
+      <h1 class="ark-header-title">GET IN TOUCH</h1>
       <div class="ark-hazard-line"></div>
     </div>
 
     <div class="ark-contact-grid">
-      <!-- Left: Communications Info -->
-      <div class="ark-contact-info-panel ark-chamfer-box ark-reticle">
-        <span class="ark-pill ark-pill-amber">PROTOCOL: DIRECT ENCRYPTED SIGNAL</span>
-        <h2 class="ark-cip-title">INITIATE CONTACT</h2>
+      <!-- Left: Direct Contact Info -->
+      <div class="ark-contact-info-panel ark-chamfer-box">
+        <span class="ark-pill ark-pill-amber">DIRECT CHANNELS</span>
+        <h2 class="ark-cip-title">CONNECT WITH ME</h2>
         <p class="ark-cip-desc">
-          Have an engineering opportunity, software collaboration, or internship inquiry? 
-          Send a transmission directly or connect via verified channels below.
+          Have a software project, IT infrastructure question, or internship/job opportunity? 
+          Send a message or reach out directly through any of the channels below.
         </p>
 
         <div class="ark-channel-list">
-          <a href="mailto:zhandercv@gmail.com" class="ark-channel-item">
+          <div class="ark-channel-item">
             <div class="ark-channel-icon"><i class="fa-solid fa-envelope"></i></div>
             <div class="ark-channel-text">
-              <span class="ark-channel-lbl">DIRECT EMAIL TRANSMISSION</span>
-              <span class="ark-channel-val">zhandercv@gmail.com</span>
+              <span class="ark-channel-lbl">EMAIL ADDRESS</span>
+              <a href="mailto:zhandercv@gmail.com" class="ark-channel-val">zhandercv@gmail.com</a>
             </div>
-          </a>
+            <button type="button" class="ark-copy-btn" id="copy-email-btn" title="Copy email address">
+              <i class="fa-regular fa-copy"></i> <span>Copy</span>
+            </button>
+          </div>
 
           <a href="https://github.com/ZanderOgayu" target="_blank" rel="noopener noreferrer" class="ark-channel-item">
             <div class="ark-channel-icon"><i class="fa-brands fa-github"></i></div>
             <div class="ark-channel-text">
-              <span class="ark-channel-lbl">GITHUB REPOSITORY NETWORK</span>
+              <span class="ark-channel-lbl">GITHUB</span>
               <span class="ark-channel-val">github.com/ZanderOgayu</span>
             </div>
           </a>
@@ -40,7 +43,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <a href="https://www.facebook.com/zander.villanueva.59114" target="_blank" rel="noopener noreferrer" class="ark-channel-item">
             <div class="ark-channel-icon"><i class="fa-brands fa-facebook-f"></i></div>
             <div class="ark-channel-text">
-              <span class="ark-channel-lbl">FACEBOOK PROFILE</span>
+              <span class="ark-channel-lbl">FACEBOOK</span>
               <span class="ark-channel-val">Zander Villanueva</span>
             </div>
           </a>
@@ -48,41 +51,41 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="ark-channel-item">
             <div class="ark-channel-icon"><i class="fa-solid fa-location-dot"></i></div>
             <div class="ark-channel-text">
-              <span class="ark-channel-lbl">GEOGRAPHIC DEPLOYMENT LOCATION</span>
+              <span class="ark-channel-lbl">LOCATION</span>
               <span class="ark-channel-val">Valenzuela City, Metro Manila, Philippines</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Right: Direct Transmission Form -->
-      <div class="ark-contact-form-panel ark-chamfer-box ark-reticle">
-        <span class="ark-pill ark-pill-cyan">TACTICAL DISPATCH FORM</span>
-        <h3 class="ark-form-title">TRANSMIT MESSAGE</h3>
+      <!-- Right: Contact Form -->
+      <div class="ark-contact-form-panel ark-chamfer-box">
+        <span class="ark-pill ark-pill-cyan">MESSAGE FORM</span>
+        <h3 class="ark-form-title">SEND A MESSAGE</h3>
 
         <form action="mailto:zhandercv@gmail.com" method="POST" enctype="text/plain" class="ark-form">
           <div class="ark-form-group">
-            <label for="name" class="ark-form-label">CALL SIGN / FULL NAME</label>
-            <input type="text" id="name" name="name" required placeholder="e.g. Recruiter / Collaborator" class="ark-form-input" />
+            <label for="name" class="ark-form-label">FULL NAME</label>
+            <input type="text" id="name" name="name" required placeholder="Your Name" class="ark-form-input" />
           </div>
 
           <div class="ark-form-group">
-            <label for="email" class="ark-form-label">RETURN SIGNAL ADDRESS (EMAIL)</label>
+            <label for="email" class="ark-form-label">EMAIL ADDRESS</label>
             <input type="email" id="email" name="email" required placeholder="name@organization.com" class="ark-form-input" />
           </div>
 
           <div class="ark-form-group">
-            <label for="subject" class="ark-form-label">TRANSMISSION SUBJECT</label>
-            <input type="text" id="subject" name="subject" required placeholder="Project Inquiry / Job Opportunity" class="ark-form-input" />
+            <label for="subject" class="ark-form-label">SUBJECT</label>
+            <input type="text" id="subject" name="subject" required placeholder="Project Inquiry / Opportunity" class="ark-form-input" />
           </div>
 
           <div class="ark-form-group">
-            <label for="message" class="ark-form-label">PAYLOAD (MESSAGE CONTENT)</label>
-            <textarea id="message" name="message" rows="5" required placeholder="Enter message transmission..." class="ark-form-textarea"></textarea>
+            <label for="message" class="ark-form-label">MESSAGE</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Write your message here..." class="ark-form-textarea"></textarea>
           </div>
 
           <button type="submit" class="ark-btn">
-            <i class="fa-solid fa-paper-plane"></i> DISPATCH TRANSMISSION
+            <i class="fa-solid fa-paper-plane"></i> SEND MESSAGE
           </button>
         </form>
       </div>
@@ -90,11 +93,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 </BaseLayout>
 
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('zhandercv@gmail.com');
+      const span = copyBtn.querySelector('span');
+      if (span) span.textContent = 'Copied!';
+      copyBtn.classList.add('copied');
+      setTimeout(() => {
+        if (span) span.textContent = 'Copy';
+        copyBtn.classList.remove('copied');
+      }, 2000);
+    } catch {
+      window.location.href = 'mailto:zhandercv@gmail.com';
+    }
+  });
+</script>
+
 <style>
   .ark-contact-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    gap: 28px;
   }
 
   .ark-contact-info-panel, .ark-contact-form-panel {
@@ -115,40 +136,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-size: 0.9rem;
     color: var(--ark-text-body);
     line-height: 1.6;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
   }
 
   .ark-channel-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
   .ark-channel-item {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 16px;
+    gap: 14px;
+    padding: 14px 16px;
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-subtle);
+    border-radius: 8px;
     transition: var(--ark-transition);
   }
 
   .ark-channel-item:hover {
     border-color: var(--ark-amber);
-    transform: translateX(4px);
+    transform: translateX(3px);
   }
 
   .ark-channel-icon {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     color: var(--ark-amber);
-    width: 32px;
+    width: 30px;
     text-align: center;
   }
 
   .ark-channel-text {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    min-width: 0;
   }
 
   .ark-channel-lbl {
@@ -160,16 +184,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .ark-channel-val {
     font-family: var(--font-heading);
-    font-size: 0.95rem;
+    font-size: 0.98rem;
     font-weight: 700;
     color: var(--ark-text-bright);
+    word-break: break-word;
   }
 
-  /* Form */
+  .ark-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: var(--ark-bg-card);
+    border: 1px solid var(--ark-border-mid);
+    color: var(--ark-text-body);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    transition: var(--ark-transition);
+  }
+
+  .ark-copy-btn:hover, .ark-copy-btn.copied {
+    border-color: var(--ark-amber);
+    color: var(--ark-amber);
+    background: var(--ark-yellow-dim);
+  }
+
   .ark-form {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
     margin-top: 16px;
   }
 
@@ -183,13 +227,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--ark-cyan);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
   }
 
   .ark-form-input, .ark-form-textarea {
     padding: 12px 14px;
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-mid);
+    border-radius: 6px;
     color: var(--ark-text-bright);
     font-family: var(--font-body);
     font-size: 0.9rem;
@@ -199,12 +244,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .ark-form-input:focus, .ark-form-textarea:focus {
     border-color: var(--ark-amber);
-    box-shadow: 0 0 10px var(--ark-amber-glow);
+    box-shadow: 0 0 0 3px var(--ark-yellow-dim);
   }
 
   @media (max-width: 900px) {
     .ark-contact-grid {
       grid-template-columns: 1fr;
+    }
+    .ark-contact-info-panel, .ark-contact-form-panel {
+      padding: 24px 20px;
     }
   }
 </style>

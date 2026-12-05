@@ -1,0 +1,471 @@
+[
+  {
+    "title": "IT&DS Workbench PC Setup & Diagnostics",
+    "week": "WEEK 01",
+    "dates": "July 14 – 17, 2026",
+    "image": "/OJT/OJT_Images/1st week (July 13-18)/617e519a-7276-4cab-a389-0ab17cbb32f2.jfif",
+    "caption": "Interns diagnosing a desktop PC tower and testing display output across dual monitors at the IT&DS workbench."
+  },
+  {
+    "title": "Wall-Mounted Display Hardware Verification",
+    "week": "WEEK 01",
+    "dates": "July 14 – 17, 2026",
+    "image": "/OJT/OJT_Images/1st week (July 13-18)/9d346b7a-f93d-4ad2-8c3d-9542771fb02f.jfif",
+    "caption": "Verifying Windows device drivers and system settings on a newly serviced PC connected to a wall-mounted test display."
+  },
+  {
+    "title": "OfficeJet Pro Printer & Ink Cartridge Servicing",
+    "week": "WEEK 01",
+    "dates": "July 14 – 17, 2026",
+    "image": "/OJT/OJT_Images/1st week (July 13-18)/b461fcac-7992-4120-907c-0f7f0d148158.jfif",
+    "caption": "Dismantling an HP OfficeJet Pro top cover to clean ink cartridge contacts and inspect feed rollers."
+  },
+  {
+    "title": "Cable Bin Inventory & Laptop Diagnostics",
+    "week": "WEEK 01",
+    "dates": "July 14 – 17, 2026",
+    "image": "/OJT/OJT_Images/1st week (July 13-18)/bd63341d-32f7-4f11-8ece-385412231590.jfif",
+    "caption": "Sorting spare power cords and data cables beside a diagnostic laptop during first-week tool inventory."
+  },
+  {
+    "title": "Registrar Counter Monitor Replacement",
+    "week": "WEEK 01",
+    "dates": "July 14 – 17, 2026",
+    "image": "/OJT/OJT_Images/1st week (July 13-18)/e1b8608c-8263-4a65-b064-cd60f5b85024.jfif",
+    "caption": "Installing and aligning a replacement monitor at a live Registrar counter workstation."
+  },
+  {
+    "title": "HWiNFO64 Sensor & Thermal Benchmarking",
+    "week": "WEEK 01",
+    "dates": "July 14 – 17, 2026",
+    "image": "/OJT/OJT_Images/1st week (July 13-18)/ed21cdd3-a884-4338-a252-e8a6a3d094e6.jfif",
+    "caption": "Monitoring CPU temperatures, core clocks, and sensor readouts in HWiNFO64 after hardware assembly."
+  },
+  {
+    "title": "Windows Recovery Boot Error (0xc000000e)",
+    "week": "WEEK 02",
+    "dates": "July 20 – 25, 2026",
+    "image": "/OJT/OJT_Images/2nd week (July 20-25)/1059598f-756d-4191-8d97-446bdc85a5b3.jfif",
+    "caption": "Diagnosing a Windows Recovery screen (0xc000000e) caused by damaged boot configuration files on an office PC."
+  },
+  {
+    "title": "External SATA Dock & Drive Recovery Bench",
+    "week": "WEEK 02",
+    "dates": "July 20 – 25, 2026",
+    "image": "/OJT/OJT_Images/2nd week (July 20-25)/5de9c379-fc2b-4e0f-b57d-1177302621b8.jfif",
+    "caption": "Inspecting an open PC tower beside a 3.5-inch hard drive mounted in a USB docking station while tracking disk health."
+  },
+  {
+    "title": "Elevated Campus Network Cabinet Tracing",
+    "week": "WEEK 02",
+    "dates": "July 20 – 25, 2026",
+    "image": "/OJT/OJT_Images/2nd week (July 20-25)/62388c8f-818d-4063-a363-de6302a3699d.jfif",
+    "caption": "Tracing switch ports and re-seating Ethernet patch cords inside a wall-mounted campus network cabinet."
+  },
+  {
+    "title": "Front Counter Workstation Replacement",
+    "week": "WEEK 02",
+    "dates": "July 20 – 25, 2026",
+    "image": "/OJT/OJT_Images/2nd week (July 20-25)/cfa67219-94f6-4763-8b99-3a92b93d1a90.jfif",
+    "caption": "Replacing and testing under-desk power and VGA/USB connections for administrative front-desk staff."
+  },
+  {
+    "title": "Router Staging & Wireless AP Bench",
+    "week": "WEEK 02",
+    "dates": "July 20 – 25, 2026",
+    "image": "/OJT/OJT_Images/2nd week (July 20-25)/e176a580-fd4c-40af-8314-303f6575e063.jfif",
+    "caption": "Resetting and staging multi-antenna TP-Link routers and LAN patch cables on the IT&DS test bench."
+  },
+  {
+    "title": "Corridor Biometric / Network Node Check",
+    "week": "WEEK 02",
+    "dates": "July 20 – 25, 2026",
+    "image": "/OJT/OJT_Images/2nd week (July 20-25)/e2d9dd35-323c-418f-ad1d-1ef1de43bf65.jfif",
+    "caption": "Inspecting a wall-mounted terminal unit with IT&DS staff outside an administrative corridor."
+  },
+  {
+    "title": "Enrollment Classroom PC & Epson Printer Setup",
+    "week": "WEEK 03",
+    "dates": "July 27 – Aug 1, 2026",
+    "image": "/OJT/OJT_Images/3rd week (July 27-Aug 1)/1feebecc-6d1e-4a8e-938b-fee72b32af65.jfif",
+    "caption": "Setting up an enrollment workstation and Epson EcoTank printer inside an OLFU lecture room."
+  },
+  {
+    "title": "Under-Desk AVR & Peripheral Cable Routing",
+    "week": "WEEK 03",
+    "dates": "July 27 – Aug 1, 2026",
+    "image": "/OJT/OJT_Images/3rd week (July 27-Aug 1)/28f4469a-6738-4bd2-8a9f-2d1d8368f8c5.jfif",
+    "caption": "Connecting power cords and network cables behind a compact desktop desk unit next to an office camera."
+  },
+  {
+    "title": "Under-Desk System Chassis Inspection",
+    "week": "WEEK 03",
+    "dates": "July 27 – Aug 1, 2026",
+    "image": "/OJT/OJT_Images/3rd week (July 27-Aug 1)/64c3a952-5c51-4ac5-a02d-69c1f37b2fb6.jfif",
+    "caption": "Opening a desktop tower beneath an office workstation to verify PSU and SATA drive seating."
+  },
+  {
+    "title": "Classroom Printer Printhead & Roller Check",
+    "week": "WEEK 03",
+    "dates": "July 27 – Aug 1, 2026",
+    "image": "/OJT/OJT_Images/3rd week (July 27-Aug 1)/98c727d7-3201-4192-909f-fd27262c7d00.jfif",
+    "caption": "Clearing ink delivery lines and inspecting the print carriage inside a shared enrollment room printer."
+  },
+  {
+    "title": "PJP Clinic Workstation Validation",
+    "week": "WEEK 03",
+    "dates": "July 27 – Aug 1, 2026",
+    "image": "/OJT/OJT_Images/3rd week (July 27-Aug 1)/f11ebf72-60d8-4b62-99fb-5946d5b2ad13.jfif",
+    "caption": "Verifying peripheral audio, display clarity, and OS stability after replacing clinic workstation hardware."
+  },
+  {
+    "title": "IT&DS Desk Dual-Monitor Collaboration",
+    "week": "WEEK 04",
+    "dates": "Aug 3 – 8, 2026",
+    "image": "/OJT/OJT_Images/4th week (Aug 3-8)/1b4c809c-5369-4a8e-a0f8-6d6911bd9512.jfif",
+    "caption": "Coordinating file transfers and system updates across dual monitors at the IT&DS operations desk."
+  },
+  {
+    "title": "Canon Printer Mechanism Disassembly",
+    "week": "WEEK 04",
+    "dates": "Aug 3 – 8, 2026",
+    "image": "/OJT/OJT_Images/4th week (Aug 3-8)/4b317a84-a2fd-4c47-bfb8-5fa3bd7c08cd.jfif",
+    "caption": "Opening a Canon multifunction printer casing to inspect jammed rollers and internal ink tubing."
+  },
+  {
+    "title": "Registrar Counter Print Output Audit",
+    "week": "WEEK 04",
+    "dates": "Aug 3 – 8, 2026",
+    "image": "/OJT/OJT_Images/4th week (Aug 3-8)/6cb90377-a357-40cc-a1c9-f30b9666784d.jfif",
+    "caption": "Checking print contrast and queue responsiveness for official student records at the Registrar desk."
+  },
+  {
+    "title": "Registrar Extension Workstation Relocation",
+    "week": "WEEK 04",
+    "dates": "Aug 3 – 8, 2026",
+    "image": "/OJT/OJT_Images/4th week (Aug 3-8)/b435548c-24f5-43c1-a0fd-8d756dbb04a7.jfif",
+    "caption": "Surveying desk layout and network drop placement before relocating units in the Registrar Extension."
+  },
+  {
+    "title": "Team Ink Line & Carriage Servicing",
+    "week": "WEEK 04",
+    "dates": "Aug 3 – 8, 2026",
+    "image": "/OJT/OJT_Images/4th week (Aug 3-8)/ed54e5a3-deac-480c-a59d-06240dae1e2a.jfif",
+    "caption": "Three interns collaborating to flush air bubbles from internal ink hoses inside a Canon printer."
+  },
+  {
+    "title": "CCTV NVR & Camera Maintenance Checklists",
+    "week": "WEEK 05",
+    "dates": "Aug 10 – 15, 2026",
+    "image": "/OJT/OJT_Images/5th week (Aug 10-15)/350eee70-22ad-495a-8c76-8e7849126223.jfif",
+    "caption": "Completed OLFU IT&DS CCTV NVR & Camera Preventive Maintenance Checklists acknowledged by Marlon A. Enriquez."
+  },
+  {
+    "title": "Counter Scanner & Terminal Verification",
+    "week": "WEEK 05",
+    "dates": "Aug 10 – 15, 2026",
+    "image": "/OJT/OJT_Images/5th week (Aug 10-15)/5d945895-4b0e-4adf-8f7d-022000d4423b.jfif",
+    "caption": "Verifying document scanner connectivity and desktop responsiveness at an office counter."
+  },
+  {
+    "title": "Hardware Fitting & Small Component Prep",
+    "week": "WEEK 05",
+    "dates": "Aug 10 – 15, 2026",
+    "image": "/OJT/OJT_Images/5th week (Aug 10-15)/609a0164-95b9-4c0a-b66a-813e4481f21f.jfif",
+    "caption": "Assembling small mounting fasteners and connector hardware for IT&DS repair jobs."
+  },
+  {
+    "title": "Secure AVR Power & Under-Desk Cabling Check",
+    "week": "WEEK 05",
+    "dates": "Aug 10 – 15, 2026",
+    "image": "/OJT/OJT_Images/5th week (Aug 10-15)/a3aeaaf5-0120-44ba-926f-d3381183a51b.jfif",
+    "caption": "Inspecting a Secure AVR voltage regulator and test-bench tower wiring after resolving power drop issues."
+  },
+  {
+    "title": "Main Desk Software & Account Verification",
+    "week": "WEEK 05",
+    "dates": "Aug 10 – 15, 2026",
+    "image": "/OJT/OJT_Images/5th week (Aug 10-15)/c0737ffb-1619-48d5-b01f-cb3304f5f2a7.jfif",
+    "caption": "Checking system configuration and local network sharing settings alongside IT&DS staff."
+  },
+  {
+    "title": "Internal MSI Motherboard & Cooler Servicing",
+    "week": "WEEK 06",
+    "dates": "Aug 17 – 22, 2026",
+    "image": "/OJT/OJT_Images/6th week (Aug 17-22)/03584297-d764-43f9-83c8-3a30620207d4.jfif",
+    "caption": "Inspecting an MSI motherboard, CPU cooler fan, and internal SATA/power headers inside a desktop case."
+  },
+  {
+    "title": "UAC Software Cleanup & Admin Authorization",
+    "week": "WEEK 06",
+    "dates": "Aug 17 – 22, 2026",
+    "image": "/OJT/OJT_Images/6th week (Aug 17-22)/1bef889d-2c24-44d9-8766-e33a427a785f.jfif",
+    "caption": "Removing unwanted applications via elevated IT&DS administrator credentials during workstation maintenance."
+  },
+  {
+    "title": "Computer Laboratory Case Servicing",
+    "week": "WEEK 06",
+    "dates": "Aug 17 – 22, 2026",
+    "image": "/OJT/OJT_Images/6th week (Aug 17-22)/36c78dac-b0aa-4d4b-8aeb-05b6a3851836.jfif",
+    "caption": "Opening desktop towers across lab tables for scheduled thermal re-pasting and internal dust cleaning."
+  },
+  {
+    "title": "Refurbished Enrollment PC Pull-Out Staging",
+    "week": "WEEK 06",
+    "dates": "Aug 17 – 22, 2026",
+    "image": "/OJT/OJT_Images/6th week (Aug 17-22)/47bae608-df36-4d90-9909-67ed3c1aa14c.jfif",
+    "caption": "Neatly staging retrieved desktop towers and keyboards from Medical & Dentistry enrollment rooms."
+  },
+  {
+    "title": "TP-Link Omada & Network Hardware Inventory",
+    "week": "WEEK 06",
+    "dates": "Aug 17 – 22, 2026",
+    "image": "/OJT/OJT_Images/6th week (Aug 17-22)/483b0b15-0f39-437d-9cff-e4ecfb745e0b.jfif",
+    "caption": "Inspecting newly delivered TP-Link Omada access points and sealed equipment boxes in storage."
+  },
+  {
+    "title": "Post-Service CAS Room 302 Desktop Boot Check",
+    "week": "WEEK 06",
+    "dates": "Aug 17 – 22, 2026",
+    "image": "/OJT/OJT_Images/6th week (Aug 17-22)/b89eac68-b741-4d46-bad7-bd348786f241.jfif",
+    "caption": "Confirming stable Windows boot and normal fan acoustics after preventive maintenance in CAS Building."
+  },
+  {
+    "title": "Windows Disk Management & GPT Initialization",
+    "week": "WEEK 07",
+    "dates": "Aug 24 – 29, 2026",
+    "image": "/OJT/OJT_Images/7th Week (Aug 24-29)/23f406c7-3067-4cfd-9fea-aa70eebd2e1b.jfif",
+    "caption": "Initializing a replacement storage disk as GPT (GUID Partition Table) in Windows Disk Management."
+  },
+  {
+    "title": "New Staff Laptop Unboxing & Inspection",
+    "week": "WEEK 07",
+    "dates": "Aug 24 – 29, 2026",
+    "image": "/OJT/OJT_Images/7th Week (Aug 24-29)/749a230e-f1b0-42ae-a7e7-d0268a96ba94.jfif",
+    "caption": "Unboxing and inspecting a newly delivered laptop unit before OS provisioning and Microsoft 365 setup."
+  },
+  {
+    "title": "CPO Office Workstation Diagnostics",
+    "week": "WEEK 07",
+    "dates": "Aug 24 – 29, 2026",
+    "image": "/OJT/OJT_Images/7th Week (Aug 24-29)/f73631bf-2f48-4538-a23c-20cb8002e51e.jfif",
+    "caption": "Testing desktop stability, drive health, and peripheral links at a department staff workstation."
+  },
+  {
+    "title": "PowerLogic P550-MIC PSU Rail Inspection",
+    "week": "WEEK 08",
+    "dates": "Aug 31 – Sep 5, 2026",
+    "image": "/OJT/OJT_Images/8th Week (Aug 31-Sep 5)/4be7ba6e-96af-4de5-b6ee-a68274e66227.jfif",
+    "caption": "Checking DC voltage/amperage ratings on a PowerLogic P550-MIC 450W/550W switching power supply."
+  },
+  {
+    "title": "Laptop & Shared Printer Configuration",
+    "week": "WEEK 08",
+    "dates": "Aug 31 – Sep 5, 2026",
+    "image": "/OJT/OJT_Images/8th Week (Aug 31-Sep 5)/5f220cef-4734-4beb-8f5f-96c7b4ce03c0.jfif",
+    "caption": "Interns pairing and verifying printer spooler settings from a service laptop before room deployment."
+  },
+  {
+    "title": "WAVLINK Multi-Port USB Adapter Testing",
+    "week": "WEEK 08",
+    "dates": "Aug 31 – Sep 5, 2026",
+    "image": "/OJT/OJT_Images/8th Week (Aug 31-Sep 5)/80238b68-37dc-46cf-a9ba-c81028a89de5.jfif",
+    "caption": "Checking connectivity on a compact WAVLINK USB multi-port adapter beside an IT&DS diagnostic laptop."
+  },
+  {
+    "title": "Registrar Counter #13 Workstation Setup",
+    "week": "WEEK 08",
+    "dates": "Aug 31 – Sep 5, 2026",
+    "image": "/OJT/OJT_Images/8th Week (Aug 31-Sep 5)/8eee249c-6381-42a0-8b18-f2e7ec84f44b.jfif",
+    "caption": "Deployed monitor, keyboard, and network link serving Window 13 at the Registrar front counter."
+  },
+  {
+    "title": "Command Prompt ipconfig Subnet Audit",
+    "week": "WEEK 08",
+    "dates": "Aug 31 – Sep 5, 2026",
+    "image": "/OJT/OJT_Images/8th Week (Aug 31-Sep 5)/f28f440c-7e36-47b0-95d0-5bcdc7824674.jfif",
+    "caption": "Verifying campus VLAN IPv4 address (10.2.16.105), subnet mask (255.255.252.0), and gateway (10.2.16.1) via CMD."
+  },
+  {
+    "title": "Under-Desk Registrar Workstation Wiring",
+    "week": "WEEK 08",
+    "dates": "Aug 31 – Sep 5, 2026",
+    "image": "/OJT/OJT_Images/8th Week (Aug 31-Sep 5)/fa690551-3d2a-44ba-9d91-146b59722a79.jfif",
+    "caption": "Securing keyboard tray cables and verifying desktop power connections underneath a Registrar counter."
+  },
+  {
+    "title": "HP Multifunction Printer Deployment & Test",
+    "week": "WEEK 09",
+    "dates": "Sep 7 – 12, 2026",
+    "image": "/OJT/OJT_Images/9th Week (Sep 7-12)/0ede7352-44b9-4c3d-8bbd-c09dc13b672f.jfif",
+    "caption": "Connecting power and verifying print alignment test pages on a white/grey HP office printer."
+  },
+  {
+    "title": "Monitor Signal & Desk Cable Troubleshooting",
+    "week": "WEEK 09",
+    "dates": "Sep 7 – 12, 2026",
+    "image": "/OJT/OJT_Images/9th Week (Sep 7-12)/48802c38-04aa-4415-a818-163288b15852.jfif",
+    "caption": "Inspecting rear display video and power connectors to fix a blank monitor signal at a faculty desk."
+  },
+  {
+    "title": "Library Lab 16-Unit Cable Management",
+    "week": "WEEK 09",
+    "dates": "Sep 7 – 12, 2026",
+    "image": "/OJT/OJT_Images/9th Week (Sep 7-12)/4f0e73e0-07fd-4983-afb4-1275df738bfb.jfif",
+    "caption": "Organizing power strips and Ethernet drops underneath dual-PC desks in the Library computer room."
+  },
+  {
+    "title": "Internal Chassis Dust & Motherboard Audit",
+    "week": "WEEK 09",
+    "dates": "Sep 7 – 12, 2026",
+    "image": "/OJT/OJT_Images/9th Week (Sep 7-12)/83b3c17a-a085-47ab-b5c2-bb3d678e52d4.jfif",
+    "caption": "Inspecting an Intel motherboard, stock heatsink, and PSU wire loom inside a desktop case prior to cleaning."
+  },
+  {
+    "title": "Wall Junction Box & Conduit Inspection",
+    "week": "WEEK 09",
+    "dates": "Sep 7 – 12, 2026",
+    "image": "/OJT/OJT_Images/9th Week (Sep 7-12)/845f0d9f-cb42-4cc8-9bb3-3cd2efbd6e85.jfif",
+    "caption": "Checking a wall-mounted data/power junction box and PVC conduit drop in an instructional room."
+  },
+  {
+    "title": "Printer Internal Feed & Carriage Repair",
+    "week": "WEEK 09",
+    "dates": "Sep 7 – 12, 2026",
+    "image": "/OJT/OJT_Images/9th Week (Sep 7-12)/aea37173-47df-4d4c-95d9-4597c3212db9.jfif",
+    "caption": "Inspecting internal printer carriage alignment and paper pickup rollers during servicing."
+  },
+  {
+    "title": "Learning Resource Center Desk Support",
+    "week": "WEEK 12",
+    "dates": "Sep 28 – Oct 3, 2026",
+    "image": "/OJT/OJT_Images/12th Week (Sep 28- Oct 3)/49a85616-84d7-49fa-ba37-85ba24fdbed0.jfif",
+    "caption": "Providing desk workstation support at the OLFU Library / Learning Resource Center circulation counter."
+  },
+  {
+    "title": "Paper Jam Extraction & Test Print Output",
+    "week": "WEEK 12",
+    "dates": "Sep 28 – Oct 3, 2026",
+    "image": "/OJT/OJT_Images/12th Week (Sep 28- Oct 3)/5819d673-f04c-4948-8efc-d72b2cad00c1.jfif",
+    "caption": "Verifying clean paper feed output after removing trapped torn paper inside an EcoTank printer."
+  },
+  {
+    "title": "Under-Desk Tower Power & Port Check",
+    "week": "WEEK 12",
+    "dates": "Sep 28 – Oct 3, 2026",
+    "image": "/OJT/OJT_Images/12th Week (Sep 28- Oct 3)/6019c0fc-d5a6-47df-a3be-1c573352a68d.jfif",
+    "caption": "Checking rear I/O ports and power cord seating underneath an administrative workstation."
+  },
+  {
+    "title": "CPO Printer Mechanical Teardown (CAS Bldg)",
+    "week": "WEEK 12",
+    "dates": "Sep 28 – Oct 3, 2026",
+    "image": "/OJT/OJT_Images/12th Week (Sep 28- Oct 3)/7f568116-f16d-4f19-b60e-b3296fe6d196.jfif",
+    "caption": "Wearing protective nitrile gloves while dismantling the Central Placement Office printer to clear gear jams."
+  },
+  {
+    "title": "Desktop Tower Floor-Side Hardware Audit",
+    "week": "WEEK 12",
+    "dates": "Sep 28 – Oct 3, 2026",
+    "image": "/OJT/OJT_Images/12th Week (Sep 28- Oct 3)/ac8c7ff7-6635-48e8-9e90-3906ec1145b8.jfif",
+    "caption": "Inspecting internal motherboard and PSU components on an open desktop chassis beside a staff desk."
+  },
+  {
+    "title": "Maritime Simulator Room Equipment Staging",
+    "week": "WEEK 13",
+    "dates": "Oct 5 – 10, 2026",
+    "image": "/OJT/OJT_Images/13th Week (Oct 5 - 10)/244886bb-1253-474b-a4b8-fcb0fa9d67d2.jfif",
+    "caption": "Staging new peripherals and AVR boxes inside the OLFU Maritime navigation bridge simulator room."
+  },
+  {
+    "title": "PJP Network Switch & UTP Patching",
+    "week": "WEEK 13",
+    "dates": "Oct 5 – 10, 2026",
+    "image": "/OJT/OJT_Images/13th Week (Oct 5 - 10)/2b158cdb-c27c-4134-9075-86a5b8231770.jfif",
+    "caption": "Tracing and organizing bundled blue Cat6 Ethernet cables plugged into a shelf-mounted switch."
+  },
+  {
+    "title": "Window Counter Software & Network Test",
+    "week": "WEEK 13",
+    "dates": "Oct 5 – 10, 2026",
+    "image": "/OJT/OJT_Images/13th Week (Oct 5 - 10)/85b55ae0-154a-49b5-a6cd-7a693ddf83f0.jfif",
+    "caption": "Checking network access and OLFU portal responsiveness at an administrative service window."
+  },
+  {
+    "title": "VGA-to-HDMI Video Adapter Troubleshooting",
+    "week": "WEEK 13",
+    "dates": "Oct 5 – 10, 2026",
+    "image": "/OJT/OJT_Images/13th Week (Oct 5 - 10)/a5fe45c0-42d7-4bf0-8867-ac07bc3ee06e.jfif",
+    "caption": "Inspecting a DB-15 VGA display cable and HDMI converter adapter for faulty room projector output."
+  },
+  {
+    "title": "Campus Safety & Security Poster Printing",
+    "week": "WEEK 13",
+    "dates": "Oct 5 – 10, 2026",
+    "image": "/OJT/OJT_Images/13th Week (Oct 5 - 10)/ec48fdaf-a029-4ddb-9fd8-149f0a193989.jfif",
+    "caption": "Printing OLFU Safety & Security advisory posters from a workstation laptop onto an office printer."
+  },
+  {
+    "title": "Epson L3310 Print Head Cleaning Utility",
+    "week": "WEEK 14",
+    "dates": "Oct 12 – 17, 2026",
+    "image": "/OJT/OJT_Images/14th Week (Oct 12-17)/15ab71fd-e096-49f4-84fa-2aa31143b99e.jfif",
+    "caption": "Running Windows Print Head Cleaning diagnostics for Epson L3310 Series Network 2 beside OLFU SOS signage."
+  },
+  {
+    "title": "Service Counter Dual-Monitor App Verification",
+    "week": "WEEK 14",
+    "dates": "Oct 12 – 17, 2026",
+    "image": "/OJT/OJT_Images/14th Week (Oct 12-17)/5ee2e856-ff65-416a-8c96-73e56b364c84.jfif",
+    "caption": "Verifying Chrome and local workstation configuration at a high-traffic administrative counter."
+  },
+  {
+    "title": "NEST Building Perimeter CCTV Conduit Survey",
+    "week": "WEEK 14",
+    "dates": "Oct 12 – 17, 2026",
+    "image": "/OJT/OJT_Images/14th Week (Oct 12-17)/ca236dde-3177-4fdb-82d4-b4a356467e10.jfif",
+    "caption": "Surveying outdoor orange conduits along the NEST Building perimeter for campus CCTV camera coverage."
+  },
+  {
+    "title": "Registrar Counter Boot Device Error Diagnostics",
+    "week": "WEEK 15",
+    "dates": "Oct 19 – 23, 2026",
+    "image": "/OJT/OJT_Images/15th Week (Oct 19-23)/0de7309d-5dde-4262-9ff6-766962d929cb.jfif",
+    "caption": "Resolving a 'Reboot and Select proper Boot device' storage error on a Registrar counter workstation."
+  },
+  {
+    "title": "Team Desktop Motherboard & PSU Diagnostics",
+    "week": "WEEK 15",
+    "dates": "Oct 19 – 23, 2026",
+    "image": "/OJT/OJT_Images/15th Week (Oct 19-23)/4dbdd0c3-5c75-4e9f-9d21-f307b57fdb6f.jfif",
+    "caption": "Three interns troubleshooting an open laboratory PC chassis to diagnose boot and power faults."
+  },
+  {
+    "title": "Outdoor Compressed-Air Chassis Dust Cleaning",
+    "week": "WEEK 15",
+    "dates": "Oct 19 – 23, 2026",
+    "image": "/OJT/OJT_Images/15th Week (Oct 19-23)/859b0b09-3a6e-4d1d-813f-0909174fb8e0.jfif",
+    "caption": "Using an electric air blower outdoors to clear heavy dust buildup from laboratory PC internals."
+  },
+  {
+    "title": "PJP Nursing Registrar & Lab PC Preventive Maintenance",
+    "week": "WEEK 15",
+    "dates": "Oct 19 – 23, 2026",
+    "image": "/OJT/OJT_Images/15th Week (Oct 19-23)/cb76752f-a617-433c-b6e3-2f2bbd85583d.jfif",
+    "caption": "Inspecting and re-staging cleaned desktop towers and asset stickers in PJP 3rd Floor."
+  },
+  {
+    "title": "Funda Lab Inkjet Syringe & Head Flush",
+    "week": "WEEK 15",
+    "dates": "Oct 19 – 23, 2026",
+    "image": "/OJT/OJT_Images/15th Week (Oct 19-23)/e42ef9e9-d873-4478-b0a2-a57c498eeaae.jfif",
+    "caption": "Clearing 6-month-clogged ink lines in a PJP 4th Floor Funda Lab printer using manual syringe suction."
+  },
+  {
+    "title": "Second-Unit Outdoor Air-Blower Cleaning",
+    "week": "WEEK 15",
+    "dates": "Oct 19 – 23, 2026",
+    "image": "/OJT/OJT_Images/15th Week (Oct 19-23)/fd40c24f-0efa-4bf6-9cbd-8dfcb763c2bb.jfif",
+    "caption": "Deep-cleaning another Funda Lab PC chassis outdoors prior to Microsoft 365 subscription renewal."
+  }
+]

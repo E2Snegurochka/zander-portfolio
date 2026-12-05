@@ -1,6 +1,6 @@
 ---
 title: "Machine Learning for Coffeemoto"
-operationCode: "OP-05 // COFFEEMOTO-ML"
+operationCode: "PROJECT 05"
 tagline: "Predictive machine learning modeling and data analysis for beverage consumption optimization"
 category: "Machine Learning"
 techStack: ["Python", "Machine Learning", "Data Analysis", "Predictive Modeling"]
@@ -11,7 +11,7 @@ downloadUrl: "/assets/IntegrativeProgrammingandTechnologiesProject.zip"
 order: 5
 ---
 
-## 1. Mission Briefing
+## 1. Project Overview
 Developed as an Integrative Programming and Technologies initiative, this project trains predictive machine learning models to forecast consumption patterns, consumer demand trends, and resource allocation for Coffeemoto.
 
 ## 2. Methodology & Pipeline

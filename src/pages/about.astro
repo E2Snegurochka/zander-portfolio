@@ -4,35 +4,34 @@ import educationData from '../data/education.json';
 import experienceData from '../data/experience.json';
 ---
 
-<BaseLayout title="PERSONNEL FILE // ABOUT ZANDER">
+<BaseLayout title="About Me">
   <div class="container">
     <div class="ark-header-bar">
-      <span class="ark-header-code">FILE NO. 01 // DOSSIER</span>
-      <h1 class="ark-header-title">OPERATOR BIOGRAPHY & BACKGROUND</h1>
+      <span class="ark-header-code">02 // ABOUT</span>
+      <h1 class="ark-header-title">ABOUT ME & BACKGROUND</h1>
       <div class="ark-hazard-line"></div>
     </div>
 
-    <!-- Biography Dossier -->
-    <section class="ark-bio-section ark-chamfer-box ark-reticle">
+    <!-- Biography -->
+    <section class="ark-bio-section ark-chamfer-box">
       <div class="ark-bio-meta-row">
-        <span class="ark-pill ark-pill-amber">CLEARANCE: LEVEL 3</span>
-        <span class="ark-pill ark-pill-cyan">ACADEMIC INSTITUTION: PLV</span>
-        <span class="ark-pill">RESIDENCE: VALENZUELA, PH</span>
+        <span class="ark-pill ark-pill-amber">3RD YEAR BSIT STUDENT</span>
+        <span class="ark-pill ark-pill-cyan">PAMANTASAN NG LUNGSOD NG VALENZUELA</span>
+        <span class="ark-pill">VALENZUELA CITY, PH</span>
       </div>
 
       <div class="ark-bio-body">
-        <h2 class="ark-bio-heading">PROFESSIONAL OVERVIEW</h2>
+        <h2 class="ark-bio-heading">OVERVIEW</h2>
         <p class="ark-bio-text">
           I am a third-year Information Technology student at <strong>Pamantasan ng Lungsod ng Valenzuela (PLV)</strong>, 
-          driven by a relentless curiosity about cutting-edge technologies, systems architecture, and software engineering. 
-          My technical journey spans responsive full-stack web applications, classical and hybrid cryptography in Python, 
-          enterprise network topology configuration with Cisco Packet Tracer, and interactive game development in Unity.
+          driven by curiosity about software architecture, computer networking, and practical systems engineering. 
+          My work spans responsive full-stack web applications, classical cryptography in Python, 
+          enterprise network configuration with Cisco Packet Tracer, and game development in Unity.
         </p>
         <p class="ark-bio-text">
-          Having completed an intensive 486-hour On-the-Job Training deployment at Our Lady of Fatima University (OLFU) IT&DS 
-          under System Administrator Marlon A. Enriquez, handling enterprise network routing, server rack overhauls, 
-          and hardware diagnostics, I bring a pragmatic, problem-solving mindset to real-world IT infrastructure challenges. 
-          I am eager to collaborate with engineering teams, contribute to scalable software solutions, and continually push my limits.
+          Having completed my 486-hour On-the-Job Training at Our Lady of Fatima University (OLFU) IT&DS 
+          under System Administrator Mr. Marlon A. Enriquez — handling campus network infrastructure, workstation servicing, 
+          and hardware diagnostics — I bring hands-on problem-solving experience to technical challenges.
         </p>
       </div>
 
@@ -92,7 +91,7 @@ import experienceData from '../data/experience.json';
     <section class="ark-timeline-section">
       <div class="ark-header-bar">
         <span class="ark-header-code">TIMELINE // 02</span>
-        <h2 class="ark-header-title">FIELD EXPERIENCE & DEPLOYMENTS</h2>
+        <h2 class="ark-header-title">EXPERIENCE & INTERNSHIPS</h2>
         <div class="ark-hazard-line"></div>
       </div>
 
@@ -113,8 +112,8 @@ import experienceData from '../data/experience.json';
             </div>
             {exp.has_ojt_report && (
               <div class="ark-exp-action">
-                <a href={`/ojt/${exp.ojt_slug}`} class="ark-btn-secondary">
-                  <i class="fa-solid fa-file-contract"></i> ACCESS DEDICATED OJT REPORT
+                <a href={`/ojt`} class="ark-btn-secondary">
+                  <i class="fa-solid fa-file-contract"></i> VIEW OJT DOCUMENTATION
                 </a>
               </div>
             )}
@@ -166,6 +165,7 @@ import experienceData from '../data/experience.json';
   .ark-service-box {
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-subtle);
+    border-radius: 8px;
     padding: 20px;
     transition: var(--ark-transition);
   }
@@ -176,7 +176,7 @@ import experienceData from '../data/experience.json';
   }
 
   .ark-service-icon {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
     color: var(--ark-amber);
     margin-bottom: 10px;
   }
@@ -195,7 +195,6 @@ import experienceData from '../data/experience.json';
     line-height: 1.6;
   }
 
-  /* Timeline */
   .ark-timeline-section {
     margin-bottom: 48px;
   }

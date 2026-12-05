@@ -4,34 +4,46 @@ import SkillCategoryCard from '../components/SkillCategoryCard.astro';
 import skillsData from '../data/skills.json';
 ---
 
-<BaseLayout title="OPERATOR CAPABILITIES // SKILLS MATRIX">
+<BaseLayout title="Skills & Tech Stack">
   <div class="container">
     <div class="ark-header-bar">
-      <span class="ark-header-code">SYSTEM // 02</span>
-      <h1 class="ark-header-title">ENGINEERING CAPABILITIES MATRIX</h1>
+      <span class="ark-header-code">03 // SKILLS</span>
+      <h1 class="ark-header-title">TECHNICAL SKILLS & TOOLS</h1>
       <div class="ark-hazard-line"></div>
     </div>
 
-    <!-- Philosophy Banner -->
-    <div class="ark-skills-intro ark-chamfer-box ark-reticle">
+    <!-- Intro Banner -->
+    <div class="ark-skills-intro ark-chamfer-box">
       <div class="ark-intro-content">
-        <span class="ark-pill ark-pill-yellow">METRIC PROTOCOL: CONTEXTUAL EVIDENCE</span>
-        <h2 class="ark-intro-title">CATEGORIZED OPERATIONAL STACK & AI FORCE MULTIPLIERS</h2>
+        <span class="ark-pill ark-pill-yellow">CATEGORIZED STACK</span>
+        <h2 class="ark-intro-title">CORE COMPETENCIES & AI WORKFLOW TOOLS</h2>
         <p class="ark-intro-desc">
-          Every competency below is structured by technical domain, highlighting real-world applications, 
-          system configurations, and how advanced AI agentic tools are actively integrated into the software engineering workflow.
+          Skills are grouped by technical domain with context on how each tool is used in real projects, 
+          infrastructure tasks, and AI-assisted development workflows.
         </p>
       </div>
     </div>
 
-    <!-- Category Filter Controls -->
-    <div class="ark-filter-strip">
-      <button class="ark-filter-btn active" data-filter="all">ALL DOMAINS</button>
-      {skillsData.map(cat => (
-        <button class="ark-filter-btn" data-filter={cat.category_id}>
-          {cat.category_name}
-        </button>
-      ))}
+    <!-- Interactive Controls: Filter Tabs + Live Search -->
+    <div class="ark-skills-controls">
+      <div class="ark-filter-strip">
+        <button class="ark-filter-btn active" data-filter="all">ALL DOMAINS</button>
+        {skillsData.map(cat => (
+          <button class="ark-filter-btn" data-filter={cat.category_id}>
+            {cat.category_name}
+          </button>
+        ))}
+      </div>
+
+      <div class="ark-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input 
+          type="search" 
+          id="ark-skill-search" 
+          placeholder="Search skills (e.g. Python, Cisco, Claude)..." 
+          aria-label="Search skills"
+        />
+      </div>
     </div>
 
     <!-- Skills Category Panels -->
@@ -54,30 +66,49 @@ import skillsData from '../data/skills.json';
 <script>
   const buttons = document.querySelectorAll('.ark-filter-btn');
   const categories = document.querySelectorAll('.ark-category-container');
+  const searchInput = document.getElementById('ark-skill-search') as HTMLInputElement | null;
+
+  let activeFilter = 'all';
+
+  function applyFilters() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+
+    categories.forEach(cat => {
+      const catEl = cat as HTMLElement;
+      const catId = catEl.getAttribute('data-category');
+      const matchesDomain = activeFilter === 'all' || activeFilter === catId;
+
+      const items = catEl.querySelectorAll('.ark-skill-item');
+      let visibleInCat = 0;
+
+      items.forEach(item => {
+        const itemEl = item as HTMLElement;
+        const text = (itemEl.textContent || '').toLowerCase();
+        const matchesQuery = !query || text.includes(query);
+        itemEl.style.display = matchesQuery ? 'block' : 'none';
+        if (matchesQuery) visibleInCat++;
+      });
+
+      catEl.style.display = (matchesDomain && visibleInCat > 0) ? 'block' : 'none';
+    });
+  }
 
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       buttons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      const filter = btn.getAttribute('data-filter');
-
-      categories.forEach(cat => {
-        const catId = cat.getAttribute('data-category');
-        if (filter === 'all' || filter === catId) {
-          (cat as HTMLElement).style.display = 'block';
-        } else {
-          (cat as HTMLElement).style.display = 'none';
-        }
-      });
+      activeFilter = btn.getAttribute('data-filter') || 'all';
+      applyFilters();
     });
   });
+
+  searchInput?.addEventListener('input', applyFilters);
 </script>
 
 <style>
   .ark-skills-intro {
-    padding: 32px;
-    margin-bottom: 32px;
+    padding: 30px;
+    margin-bottom: 28px;
     background: var(--ark-bg-card);
   }
 
@@ -97,34 +128,48 @@ import skillsData from '../data/skills.json';
     max-width: 860px;
   }
 
+  .ark-skills-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
   .ark-filter-strip {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 32px;
   }
 
-  .ark-filter-btn {
-    padding: 8px 16px;
-    font-family: var(--font-heading);
+  .ark-search-wrap {
+    position: relative;
+    max-width: 380px;
+  }
+
+  .ark-search-wrap i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ark-text-muted);
     font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--ark-text-body);
+  }
+
+  .ark-search-wrap input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-mid);
-    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+    border-radius: 6px;
+    color: var(--ark-text-bright);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    outline: none;
     transition: var(--ark-transition);
   }
 
-  .ark-filter-btn:hover {
-    color: var(--ark-yellow);
+  .ark-search-wrap input:focus {
     border-color: var(--ark-yellow);
-  }
-
-  .ark-filter-btn.active {
-    background: var(--ark-yellow);
-    color: var(--ark-bg-base);
-    border-color: var(--ark-yellow);
+    box-shadow: 0 0 0 3px var(--ark-yellow-dim);
   }
 </style>

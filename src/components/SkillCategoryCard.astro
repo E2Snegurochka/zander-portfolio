@@ -16,7 +16,7 @@ interface Props {
 const { categoryName, badgeCode, description, skills, isAiTools = false } = Astro.props;
 ---
 
-<div class={`ark-skill-category-card ark-chamfer-box ark-reticle ${isAiTools ? 'ai-highlight' : ''}`}>
+<div class={`ark-skill-category-card ark-chamfer-box ${isAiTools ? 'ai-highlight' : ''}`}>
   <div class="ark-card-header">
     <div class="ark-card-header-main">
       <span class="ark-category-badge">{badgeCode}</span>
@@ -24,7 +24,7 @@ const { categoryName, badgeCode, description, skills, isAiTools = false } = Astr
     </div>
     {isAiTools && (
       <span class="ark-ai-tag">
-        <i class="fa-solid fa-microchip"></i> COGNITIVE ACCELERATION
+        <i class="fa-solid fa-microchip"></i> AI WORKFLOW
       </span>
     )}
   </div>
@@ -32,7 +32,7 @@ const { categoryName, badgeCode, description, skills, isAiTools = false } = Astr
 
   <div class="ark-skills-grid">
     {skills.map(skill => (
-      <div class="ark-skill-item">
+      <div class="ark-skill-item" data-skill-name={skill.name.toLowerCase()}>
         <div class="ark-skill-item-top">
           <div class="ark-skill-icon-wrap">
             {skill.icon.startsWith('assets/') || skill.icon.startsWith('/') ? (
@@ -58,8 +58,8 @@ const { categoryName, badgeCode, description, skills, isAiTools = false } = Astr
   }
 
   .ark-skill-category-card.ai-highlight {
-    border-color: var(--ark-cyan);
-    box-shadow: 0 0 24px var(--ark-cyan-glow);
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 8px 28px -12px var(--ark-cyan-glow);
   }
 
   .ark-card-header {
@@ -80,15 +80,15 @@ const { categoryName, badgeCode, description, skills, isAiTools = false } = Astr
   .ark-category-badge {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: var(--ark-bg-base);
+    color: #0b0f17;
     background: var(--ark-yellow);
-    padding: 2px 8px;
+    padding: 3px 9px;
+    border-radius: 4px;
     font-weight: 700;
-    clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
   }
 
   .ai-highlight .ark-category-badge {
-    color: var(--ark-bg-base);
+    color: #0b0f17;
     background: var(--ark-cyan);
   }
 
@@ -96,7 +96,7 @@ const { categoryName, badgeCode, description, skills, isAiTools = false } = Astr
     font-family: var(--font-heading);
     font-size: 1.35rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     color: var(--ark-text-bright);
     text-transform: uppercase;
   }
@@ -106,39 +106,41 @@ const { categoryName, badgeCode, description, skills, isAiTools = false } = Astr
     font-size: 0.72rem;
     color: var(--ark-cyan);
     background: var(--ark-cyan-dim);
-    border: 1px solid var(--ark-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 4px;
     padding: 3px 10px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
   }
 
   .ark-category-desc {
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     color: var(--ark-text-muted);
     margin-bottom: 20px;
   }
 
   .ark-skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
   }
 
   .ark-skill-item {
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-subtle);
+    border-radius: 8px;
     padding: 16px;
     transition: var(--ark-transition);
   }
 
   .ark-skill-item:hover {
     border-color: var(--ark-yellow);
-    background: rgba(255, 230, 0, 0.03);
+    background: rgba(245, 158, 11, 0.04);
     transform: translateY(-2px);
   }
 
   .ai-highlight .ark-skill-item:hover {
     border-color: var(--ark-cyan);
-    background: rgba(0, 240, 255, 0.03);
+    background: rgba(56, 189, 248, 0.04);
   }
 
   .ark-skill-item-top {
@@ -149,9 +151,9 @@ const { categoryName, badgeCode, description, skills, isAiTools = false } = Astr
   }
 
   .ark-skill-icon-wrap {
-    font-size: 1.8rem;
-    width: 36px;
-    height: 36px;
+    font-size: 1.7rem;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -159,8 +161,8 @@ const { categoryName, badgeCode, description, skills, isAiTools = false } = Astr
   }
 
   .ark-skill-img-icon {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     object-fit: contain;
   }
 

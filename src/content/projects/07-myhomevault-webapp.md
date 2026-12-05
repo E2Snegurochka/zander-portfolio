@@ -1,6 +1,6 @@
 ---
 title: "MyHomeVault"
-operationCode: "OP-07 // HOMEVAULT"
+operationCode: "PROJECT 07"
 tagline: "A home asset and household resource management web application concept"
 category: "Web Application"
 techStack: ["Web Design", "Figma", "Canva", "UI/UX Documentation"]
@@ -11,7 +11,7 @@ liveDemoUrl: "https://www.canva.com/design/DAG7MwaeOhc/DaGGiBLdRk3LGkjOCNtolw/ed
 order: 7
 ---
 
-## 1. Mission Briefing
+## 1. Project Overview
 MyHomeVault is a household asset management web application designed to track inventories, schedule maintenance tasks, and centralize household records. 
 
 ## 2. Deliverables Produced

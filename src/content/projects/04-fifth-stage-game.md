@@ -1,6 +1,6 @@
 ---
 title: "The Fifth Stage"
-operationCode: "OP-04 // FIFTH-STAGE"
+operationCode: "PROJECT 04"
 tagline: "An interactive psychological adventure game published on itch.io by Haraya Studios"
 category: "Game Development"
 techStack: ["Unity Engine", "C#", "Game Design", "State Machines", "itch.io"]
@@ -11,7 +11,7 @@ liveDemoUrl: "https://harayastudios.itch.io/the-fifth-stage"
 order: 4
 ---
 
-## 1. Mission Briefing
+## 1. Project Overview
 **The Fifth Stage** is an atmospheric game title created in collaboration with the Haraya Studios team and published commercially on [itch.io](https://harayastudios.itch.io/the-fifth-stage). The game explores themes of psychological progression through evocative environmental storytelling and interactive mechanics.
 
 ## 2. Technical Implementation

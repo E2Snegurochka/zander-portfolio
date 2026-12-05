@@ -4,23 +4,20 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 import skillsData from '../data/skills.json';
 
-const featuredProjects = await getCollection('projects', ({ data }) => data.featured);
-featuredProjects.sort((a, b) => a.data.order - b.data.order);
-
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects.filter(p => p.data.featured).sort((a, b) => a.data.order - b.data.order);
 const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
 ---
 
-<BaseLayout title="COMMAND CENTER // OPERATOR ZANDER">
+<BaseLayout title="Home">
   <div class="container">
-    <!-- Hero / Operator Dossier Banner -->
-    <section class="ark-hero-section ark-chamfer-box ark-reticle">
-      <div class="ark-radar-beam"></div>
+    <!-- Hero Section -->
+    <section class="ark-hero-section ark-chamfer-box ark-reveal">
       <div class="ark-hero-content">
         <div class="ark-hero-badge-row">
-          <span class="ark-header-code">// OPERATOR IDENT: OP-4921</span>
-          <span class="ark-pill ark-pill-amber">STATUS: DEPLOYED</span>
-          <span class="ark-pill ark-pill-cyan">AFFILIATION: PLV IT</span>
-          <div class="ark-barcode">SYS.VER-4.9.21</div>
+          <span class="ark-header-code">BSIT • 3RD YEAR</span>
+          <span class="ark-pill ark-pill-amber">PLV • VALENZUELA, PH</span>
+          <span class="ark-pill ark-pill-cyan">WEB & NETWORKING</span>
         </div>
 
         <h1 class="ark-hero-name">
@@ -28,52 +25,52 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
         </h1>
 
         <p class="ark-hero-role">
-          FULL-STACK WEB DEVELOPER // NETWORK INFRASTRUCTURE SPECIALIST // 3RD YEAR IT
+          FULL-STACK WEB DEVELOPER • NETWORK INFRASTRUCTURE • GAME & SYSTEMS PROGRAMMING
         </p>
 
         <p class="ark-hero-summary">
-          Undergraduate Information Technology student at Pamantasan ng Lungsod ng Valenzuela (PLV). 
-          Specialized in modern responsive web architecture, classical cryptography systems, Cisco enterprise network design, 
-          and AI-augmented engineering workflows.
+          Information Technology undergraduate at Pamantasan ng Lungsod ng Valenzuela (PLV). 
+          Focused on building responsive web applications, practical Python cryptography tools, 
+          Cisco-certified network architectures, and modern AI-assisted development workflows.
         </p>
 
         <div class="ark-hero-cta">
           <a href="/projects" class="ark-btn">
-            <i class="fa-solid fa-crosshairs"></i> EXPLORE OPERATIONS
+            <i class="fa-solid fa-folder-open"></i> VIEW PROJECTS
           </a>
           <a href="/skills" class="ark-btn-secondary">
-            <i class="fa-solid fa-layer-group"></i> CAPABILITIES MATRIX
+            <i class="fa-solid fa-layer-group"></i> TECHNICAL SKILLS
           </a>
           <a href="/ojt" class="ark-btn-secondary">
-            <i class="fa-solid fa-clipboard-check"></i> FIELD OJT LOGS
+            <i class="fa-solid fa-clipboard-check"></i> OJT EXPERIENCE
           </a>
         </div>
       </div>
 
       <div class="ark-hero-portrait-frame">
-        <div class="ark-portrait-wrapper ark-chamfer-box ark-reticle">
+        <div class="ark-portrait-wrapper">
           <img src="/assets/Profile Picture Portfolio.jfif" alt="Zander Rhoi Villanueva Portrait" class="ark-portrait-img" />
           <div class="ark-portrait-overlay">
-            <span class="ark-portrait-label">CODENAME: ZANDER // OP-4921</span>
+            <span class="ark-portrait-label">ZANDER RHOI VILLANUEVA</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- AI Tools Acceleration Highlight Panel -->
+    <!-- AI Tools Highlight Panel -->
     {aiSkillsCategory && (
-      <section class="ark-ai-highlight-section ark-chamfer-box ark-reticle">
+      <section class="ark-ai-highlight-section ark-chamfer-box ark-reveal">
         <div class="ark-ai-banner-top">
           <div class="ark-ai-tag">
-            <i class="fa-solid fa-microchip"></i> COGNITIVE WORKFLOW ACCELERATION
+            <i class="fa-solid fa-microchip"></i> AI WORKFLOW INTEGRATION
           </div>
-          <span class="ark-pill ark-pill-cyan">MULTI-AGENT AUGMENTATION</span>
+          <span class="ark-pill ark-pill-cyan">PRACTICAL TOOLING</span>
         </div>
 
-        <h2 class="ark-ai-title">AI TOOLS APPLIED IN MODERN ENGINEERING</h2>
+        <h2 class="ark-ai-title">AI TOOLS APPLIED IN MODERN DEVELOPMENT</h2>
         <p class="ark-ai-desc">
-          Leveraging cutting-edge generative AI models and autonomous agentic developer tools not as static logos, 
-          but as active productivity multipliers in systems architecture, code auditing, and research.
+          Using agentic coding assistants and reasoning models daily for architecture exploration, 
+          debugging, code reviews, and rapid prototyping.
         </p>
 
         <div class="ark-ai-cards-grid">
@@ -90,13 +87,13 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
       </section>
     )}
 
-    <!-- Featured Operations / Projects -->
+    <!-- Featured Projects -->
     <section class="ark-operations-preview">
       <div class="ark-header-bar">
-        <span class="ark-header-code">SECTION // 03</span>
-        <h2 class="ark-header-title">FEATURED OPERATIONS</h2>
+        <span class="ark-header-code">03 // WORK</span>
+        <h2 class="ark-header-title">FEATURED PROJECTS</h2>
         <div class="ark-hazard-line"></div>
-        <a href="/projects" class="ark-pill ark-pill-amber">VIEW ALL (8)</a>
+        <a href="/projects" class="ark-pill ark-pill-amber">VIEW ALL ({allProjects.length})</a>
       </div>
 
       <div class="ark-operations-grid">
@@ -117,37 +114,64 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
       </div>
     </section>
 
-    <!-- Quick Telemetry Strip -->
+    <!-- Interactive Quick Stats Strip -->
     <section class="ark-telemetry-strip ark-chamfer-box">
-      <div class="ark-telemetry-col">
-        <span class="ark-telemetry-num">486</span>
-        <span class="ark-telemetry-label">OJT HOURS VERIFIED</span>
-      </div>
-      <div class="ark-telemetry-col">
-        <span class="ark-telemetry-num">4</span>
-        <span class="ark-telemetry-label">CISCO NETWORK CERTIFICATIONS</span>
-      </div>
-      <div class="ark-telemetry-col">
-        <span class="ark-telemetry-num">15</span>
-        <span class="ark-telemetry-label">SUBMITTED WEEKLY REPORTS</span>
-      </div>
-      <div class="ark-telemetry-col">
-        <span class="ark-telemetry-num">2</span>
-        <span class="ark-telemetry-label">GAMES ON ITCH.IO</span>
-      </div>
+      <a href="/ojt" class="ark-telemetry-col">
+        <span class="ark-telemetry-num" data-count="486">486</span>
+        <span class="ark-telemetry-label">CERTIFIED OJT HOURS</span>
+      </a>
+      <a href="/resume" class="ark-telemetry-col">
+        <span class="ark-telemetry-num" data-count="4">4</span>
+        <span class="ark-telemetry-label">CISCO CERTIFICATIONS</span>
+      </a>
+      <a href="/ojt" class="ark-telemetry-col">
+        <span class="ark-telemetry-num" data-count="15">15</span>
+        <span class="ark-telemetry-label">WEEKLY OJT REPORTS</span>
+      </a>
+      <a href="/projects" class="ark-telemetry-col">
+        <span class="ark-telemetry-num" data-count="2">2</span>
+        <span class="ark-telemetry-label">PUBLISHED GAMES ON ITCH.IO</span>
+      </a>
     </section>
   </div>
 </BaseLayout>
 
+<script>
+  // Smooth count-up animation for quick stats
+  const counters = document.querySelectorAll('.ark-telemetry-num');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target as HTMLElement;
+      const target = Number(el.getAttribute('data-count') || '0');
+      if (!target || el.dataset.animated) return;
+      el.dataset.animated = '1';
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 24));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          el.textContent = String(target);
+          clearInterval(timer);
+        } else {
+          el.textContent = String(current);
+        }
+      }, 25);
+    });
+  }, { threshold: 0.3 });
+
+  counters.forEach(c => observer.observe(c));
+</script>
+
 <style>
   .ark-hero-section {
-    padding: 48px;
+    padding: 44px;
     display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 40px;
+    grid-template-columns: 1fr 270px;
+    gap: 36px;
     align-items: center;
-    margin-bottom: 36px;
-    background: linear-gradient(135deg, rgba(20, 26, 34, 0.95), rgba(12, 16, 22, 0.95));
+    margin-bottom: 32px;
+    background: linear-gradient(135deg, rgba(22, 31, 48, 0.96), rgba(17, 24, 39, 0.96));
   }
 
   .ark-hero-badge-row {
@@ -159,27 +183,27 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
 
   .ark-hero-name {
     font-family: var(--font-display);
-    font-size: 3.4rem;
+    font-size: 3.35rem;
     font-weight: 800;
     line-height: 1.05;
     color: var(--ark-text-bright);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     margin-bottom: 8px;
   }
 
   .ark-hero-role {
     font-family: var(--font-mono);
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     color: var(--ark-amber);
-    letter-spacing: 0.08em;
-    margin-bottom: 20px;
+    letter-spacing: 0.06em;
+    margin-bottom: 18px;
   }
 
   .ark-hero-summary {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     color: var(--ark-text-body);
     line-height: 1.7;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
     max-width: 640px;
   }
 
@@ -200,13 +224,19 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
     position: relative;
     overflow: hidden;
     border: 2px solid var(--ark-border-mid);
+    border-radius: 10px;
+    transition: var(--ark-transition);
+  }
+
+  .ark-portrait-wrapper:hover {
+    border-color: var(--ark-yellow);
+    transform: translateY(-3px);
   }
 
   .ark-portrait-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: contrast(1.05);
   }
 
   .ark-portrait-overlay {
@@ -215,23 +245,24 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
     left: 0;
     right: 0;
     padding: 8px 12px;
-    background: rgba(8, 9, 12, 0.85);
+    background: rgba(11, 15, 23, 0.86);
     border-top: 1px solid var(--ark-border-subtle);
+    text-align: center;
   }
 
   .ark-portrait-label {
     font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-size: 0.68rem;
     color: var(--ark-amber);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
   }
 
   /* AI Highlight Section */
   .ark-ai-highlight-section {
-    padding: 32px;
-    margin-bottom: 48px;
-    border-color: var(--ark-cyan);
-    background: linear-gradient(135deg, rgba(0, 229, 255, 0.05) 0%, rgba(15, 19, 24, 0.95) 100%);
+    padding: 30px;
+    margin-bottom: 44px;
+    border-color: rgba(56, 189, 248, 0.38);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.06) 0%, rgba(22, 31, 48, 0.95) 100%);
   }
 
   .ark-ai-banner-top {
@@ -248,14 +279,15 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
     font-size: 0.75rem;
     color: var(--ark-cyan);
     background: var(--ark-cyan-dim);
-    border: 1px solid var(--ark-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 4px;
     padding: 3px 10px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
   }
 
   .ark-ai-title {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     font-weight: 700;
     color: var(--ark-text-bright);
     margin-bottom: 8px;
@@ -263,10 +295,10 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
   }
 
   .ark-ai-desc {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--ark-text-body);
-    margin-bottom: 24px;
-    max-width: 800px;
+    margin-bottom: 22px;
+    max-width: 780px;
   }
 
   .ark-ai-cards-grid {
@@ -278,13 +310,15 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
   .ark-ai-mini-card {
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-subtle);
+    border-radius: 8px;
     padding: 18px;
     transition: var(--ark-transition);
   }
 
   .ark-ai-mini-card:hover {
     border-color: var(--ark-cyan);
-    background: rgba(0, 229, 255, 0.04);
+    background: rgba(56, 189, 248, 0.05);
+    transform: translateY(-2px);
   }
 
   .ark-ai-mini-header {
@@ -307,14 +341,14 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
   }
 
   .ark-ai-mini-note {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--ark-text-body);
     line-height: 1.5;
   }
 
-  /* Operations Preview */
+  /* Featured Projects */
   .ark-operations-preview {
-    margin-bottom: 48px;
+    margin-bottom: 44px;
   }
 
   .ark-operations-grid {
@@ -323,14 +357,13 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
     gap: 20px;
   }
 
-  /* Telemetry Strip */
+  /* Stats Strip */
   .ark-telemetry-strip {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
-    padding: 24px;
+    gap: 16px;
+    padding: 22px;
     background: var(--ark-bg-surface);
-    border: 1px solid var(--ark-border-mid);
     text-align: center;
   }
 
@@ -338,6 +371,13 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
     display: flex;
     flex-direction: column;
     gap: 4px;
+    padding: 8px;
+    border-radius: 6px;
+    transition: var(--ark-transition);
+  }
+
+  .ark-telemetry-col:hover {
+    background: rgba(245, 158, 11, 0.06);
   }
 
   .ark-telemetry-num {
@@ -352,7 +392,7 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
     font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--ark-text-muted);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
   }
 
   @media (max-width: 900px) {
@@ -389,7 +429,7 @@ const aiSkillsCategory = skillsData.find(c => c.category_id === 'ai_tools');
       padding: 20px 16px;
     }
     .ark-portrait-wrapper {
-      width: 180px;
+      width: 185px;
       height: 220px;
     }
   }

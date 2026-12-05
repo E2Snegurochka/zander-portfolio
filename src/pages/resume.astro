@@ -39,19 +39,19 @@ const ciscoCertificates = [
 ];
 ---
 
-<BaseLayout title="OFFICIAL DOSSIER // RESUME & CREDENTIALS">
+<BaseLayout title="Resume & Certifications">
   <div class="container ark-resume-container">
     <div class="ark-header-bar">
-      <span class="ark-header-code">CLEARANCE // VERIFIED</span>
-      <h1 class="ark-header-title">CURRICULUM VITAE & INSTITUTIONAL CREDENTIALS</h1>
+      <span class="ark-header-code">06 // RESUME</span>
+      <h1 class="ark-header-title">RESUME & CERTIFICATIONS</h1>
       <div class="ark-hazard-line"></div>
     </div>
 
     <!-- Official Documents Header -->
-    <div class="ark-resume-actions-bar ark-chamfer-box ark-reticle ark-reveal">
+    <div class="ark-resume-actions-bar ark-chamfer-box ark-reveal">
       <div class="ark-rab-left">
-        <h2 class="ark-rab-title">OFFICIAL OPERATOR DOCUMENTS</h2>
-        <p class="ark-rab-desc">Verified academic curriculum vitae and industry resume artifacts.</p>
+        <h2 class="ark-rab-title">RESUME & CURRICULUM VITAE</h2>
+        <p class="ark-rab-desc">Updated academic curriculum vitae and industry resume PDFs.</p>
       </div>
       <div class="ark-rab-right">
         <a href="/assets/ZANDER_VILLANUEVA_RESUME.pdf" download class="ark-btn">
@@ -63,7 +63,7 @@ const ciscoCertificates = [
       </div>
     </div>
 
-    <!-- Cisco Certifications Section (Preview Only, Zero Download Buttons) -->
+    <!-- Cisco Certifications Section (Preview Only, Not Downloadable) -->
     <section class="ark-cert-section">
       <div class="ark-header-bar">
         <span class="ark-header-code">CREDENTIALS // CISCO</span>
@@ -113,8 +113,8 @@ const ciscoCertificates = [
     <!-- Experience Timeline -->
     <section class="ark-resume-exp-section">
       <div class="ark-header-bar">
-        <span class="ark-header-code">HISTORY // DEPLOYMENTS</span>
-        <h2 class="ark-header-title">OPERATIONAL EXPERIENCE</h2>
+        <span class="ark-header-code">HISTORY // WORK</span>
+        <h2 class="ark-header-title">EXPERIENCE & INTERNSHIPS</h2>
         <div class="ark-hazard-line"></div>
       </div>
 
@@ -142,7 +142,7 @@ const ciscoCertificates = [
     <section class="ark-resume-edu-section">
       <div class="ark-header-bar">
         <span class="ark-header-code">HISTORY // ACADEMIC</span>
-        <h2 class="ark-header-title">EDUCATION & CREDENTIALS</h2>
+        <h2 class="ark-header-title">EDUCATION</h2>
         <div class="ark-hazard-line"></div>
       </div>
 
@@ -165,12 +165,12 @@ const ciscoCertificates = [
       </div>
     </section>
 
-    <!-- In-Page Certificate Tactical Preview Modal -->
+    <!-- In-Page Certificate Preview Modal (No Download Controls) -->
     <div class="ark-modal-backdrop" id="ark-cert-modal" aria-hidden="true">
-      <div class="ark-modal-dialog ark-chamfer-box ark-reticle">
+      <div class="ark-modal-dialog ark-chamfer-box">
         <div class="ark-modal-header">
           <div class="ark-modal-title-group">
-            <span class="ark-pill ark-pill-yellow">CISCO VERIFIED CREDENTIAL PREVIEW</span>
+            <span class="ark-pill ark-pill-yellow">CERTIFICATE PREVIEW (READ ONLY)</span>
             <h3 class="ark-modal-title" id="ark-cert-modal-title">Certificate Title</h3>
           </div>
           <button class="ark-modal-close" id="ark-cert-modal-close-btn" aria-label="Close preview">
@@ -182,7 +182,7 @@ const ciscoCertificates = [
           <span class="ark-cert-meta-info" id="ark-cert-modal-meta">Issuer & Date</span>
         </div>
 
-        <div class="ark-modal-frame-wrapper">
+        <div class="ark-modal-frame-wrapper" oncontextmenu="return false;">
           <iframe id="ark-cert-iframe" src="" class="ark-modal-iframe" title="Certificate Document Preview"></iframe>
         </div>
       </div>
@@ -201,8 +201,8 @@ const ciscoCertificates = [
   function openCertPreview(title: string, issuer: string, date: string, file: string) {
     if (!certModal) return;
     if (certModalTitle) certModalTitle.textContent = title;
-    if (certModalMeta) certModalMeta.textContent = `${issuer} // Verified on ${date}`;
-    if (certIframe) certIframe.src = file;
+    if (certModalMeta) certModalMeta.textContent = `${issuer} • Issued on ${date}`;
+    if (certIframe) certIframe.src = `${file}#toolbar=0&navpanes=0`;
     certModal.classList.add('active');
     certModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -271,7 +271,6 @@ const ciscoCertificates = [
     flex-wrap: wrap;
   }
 
-  /* Certifications */
   .ark-cert-section {
     margin-bottom: 48px;
   }
@@ -287,13 +286,6 @@ const ciscoCertificates = [
     background: var(--ark-bg-card);
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--ark-border-mid);
-    transition: var(--ark-transition);
-  }
-
-  .ark-cert-card:hover {
-    border-color: var(--ark-yellow);
-    transform: translateY(-2px);
   }
 
   .ark-cert-header {
@@ -304,7 +296,7 @@ const ciscoCertificates = [
   }
 
   .ark-cert-icon {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
     color: var(--ark-yellow);
     margin-top: 2px;
   }
@@ -314,7 +306,7 @@ const ciscoCertificates = [
     font-size: 0.68rem;
     color: var(--ark-cyan);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     display: block;
   }
 
@@ -337,9 +329,9 @@ const ciscoCertificates = [
   }
 
   .ark-cert-desc {
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     color: var(--ark-text-body);
-    line-height: 1.5;
+    line-height: 1.55;
     margin-bottom: 16px;
     flex: 1;
   }
@@ -360,7 +352,6 @@ const ciscoCertificates = [
     font-size: 0.8rem;
   }
 
-  /* Timelines */
   .ark-resume-exp-section, .ark-resume-edu-section {
     margin-bottom: 48px;
   }
@@ -402,7 +393,7 @@ const ciscoCertificates = [
   .ark-timeline-degree {
     font-family: var(--font-mono);
     font-size: 0.88rem;
-    color: var(--ark-yellow);
+    color: var(--ark-amber);
     margin-bottom: 6px;
   }
 
@@ -435,22 +426,21 @@ const ciscoCertificates = [
   }
 
   .ark-timeline-highlights li i {
-    color: var(--ark-yellow);
+    color: var(--ark-amber);
     margin-top: 4px;
     font-size: 0.75rem;
   }
 
-  /* Tactical Modal */
   .ark-modal-backdrop {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(10, 11, 14, 0.88);
-    backdrop-filter: blur(10px);
+    background: rgba(11, 15, 23, 0.9);
+    backdrop-filter: blur(8px);
     z-index: 10000;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 16px;
   }
 
   .ark-modal-backdrop.active {
@@ -458,27 +448,29 @@ const ciscoCertificates = [
   }
 
   .ark-modal-dialog {
-    width: 100%;
-    max-width: 960px;
-    max-height: 90vh;
+    width: 95vw;
+    max-width: 1100px;
+    height: 94vh;
+    max-height: 94vh;
     background: var(--ark-bg-card);
-    border: 2px solid var(--ark-yellow);
+    border: 1px solid var(--ark-yellow);
+    border-radius: 10px;
     display: flex;
     flex-direction: column;
-    padding: 28px;
-    box-shadow: 0 0 40px var(--ark-yellow-glow);
+    padding: 18px 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
   }
 
   .ark-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   .ark-modal-title {
     font-family: var(--font-heading);
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     font-weight: 700;
     color: var(--ark-text-bright);
     margin-top: 4px;
@@ -488,9 +480,10 @@ const ciscoCertificates = [
   .ark-modal-close {
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-mid);
+    border-radius: 6px;
     color: var(--ark-text-bright);
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -506,22 +499,24 @@ const ciscoCertificates = [
   .ark-modal-meta-box {
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-subtle);
-    padding: 10px 16px;
-    margin-bottom: 16px;
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin-bottom: 10px;
   }
 
   .ark-cert-meta-info {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--ark-yellow);
-    letter-spacing: 0.05em;
+    font-size: 0.78rem;
+    color: var(--ark-amber);
   }
 
   .ark-modal-frame-wrapper {
     flex: 1;
-    height: 60vh;
+    min-height: 0;
     border: 1px solid var(--ark-border-mid);
-    background: #000;
+    border-radius: 6px;
+    background: #111;
+    overflow: hidden;
   }
 
   .ark-modal-iframe {

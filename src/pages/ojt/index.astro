@@ -1,234 +1,292 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import edtrData from '../../data/edtr.json';
+import photoLogs from '../../data/ojt-photos.json';
 
-const ojtReports = await getCollection('ojt');
-ojtReports.sort((a, b) => a.data.order - b.data.order);
+const companyProfilePdf = "/OJT/Company%20Profile%20of%20Our%20Lady%20of%20Fatima%20Uni/OUR%20LADY%20OF%20FATIMA%20UNIVERSITY%20COMPANY%20PROFILE.pdf";
+const olfuSealImage = "/OJT/Company%20Profile%20of%20Our%20Lady%20of%20Fatima%20Uni/olfu_seal.png";
+const olfuBuildingImage = "/OJT/Company%20Profile%20of%20Our%20Lady%20of%20Fatima%20Uni/olfu_building.png";
+const certificateImage = "/OJT/Certificate%20of%20Completiion/Villanueva_Certificate_Of_Completion.png";
+
+const uniquePhotoWeeks = Array.from(new Set(photoLogs.map(p => p.week)));
 
 const weeklyReports = [
   { 
     week: "1st Week", 
-    dates: "July 13 – 18, 2026", 
+    dates: "July 14 – 17, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 1ST WEEK (JULY 13-18 2026).pdf",
-    description: "Orientation at IT&DS Office and campus building survey. Tasked with replacing faulty display units in the Registrar, setting up local LAN network printers, performing printhead maintenance, and conducting simultaneous stress tests (FurMark, Cinebench, HWInfo) on refurbished Intel Core i5 systems."
+    description: "Orientation at the IT&DS Office and campus building survey. Assisted with replacing faulty display units in the Registrar, configuring local LAN network printers, performing printhead cleaning on HP OfficeJet units, and auditing hardware sensors via HWiNFO64."
   },
   { 
     week: "2nd Week", 
     dates: "July 20 – 25, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 2ND WEEK (JULY 20-25, 2026).pdf",
-    description: "Guidance Office workstation recovery: diagnosed and reformatted systems suffering from OS corruption via command-line boot utilities. Resolved local network printer sharing bugs and executed Windows 11 to Windows 10 rollbacks to preserve legacy printer driver compatibility."
+    description: "Guidance Office workstation recovery: diagnosed and repaired Windows Recovery boot errors (0xc000000e) using Ventoy USB boot utilities and CMD, cloned/backed up SATA hard drives, traced wall-mounted network cabinets, and reset TP-Link routers."
   },
   { 
     week: "3rd Week", 
     dates: "July 27 – August 1, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 3RD WEEK (JULY 27 - AUGUST 1).pdf",
-    description: "OLFU campus enrollment infrastructure setup: deployed and networked workstations across PJP Building (2nd Floor) and Medical Building (9th Floor). Configured network cabling, switch connections, and validated terminal access for enrollment staff across 5 dedicated rooms."
+    description: "Campus enrollment IT infrastructure setup across PJP Building (2nd Floor, 5 rooms) and Medical Building (9th Floor). Deployed dual-monitor stations, wall-to-cabinet Ethernet patch lines, shared Epson printers, and PJP Clinic workstation replacements."
   },
   { 
     week: "4th Week", 
     dates: "August 3 – 8, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 4TH WEEK (AUG 3-8).pdf",
-    description: "Hardware replacement and maintenance in Registrar Extension. Replaced unstable workstations experiencing monitor flickering and severe latency. Conducted internal hardware cleaning, cable re-routing, and system diagnostics."
+    description: "Registrar Extension hardware swaps, Windows reinstallation, and Main Registrar workstation relocation in PJP Building. Dismantled and serviced Canon multifunction printer ink tubing and cleared feed rollers."
   },
   { 
     week: "5th Week", 
     dates: "August 10 – 15, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 5TH WEEK (AUGUST 10-15)).pdf",
-    description: "Network printer connectivity troubleshooting across university departments. Resolved IP address conflicts, re-configured shared print queues, and dismantled malfunctioning ink cartridges for manual ultrasonic head cleaning."
+    description: "Power-drain printer troubleshooting in Med Building 902, AVR testing, and CCTV NVR & Camera Preventive Maintenance checklists acknowledged by Mr. Marlon A. Enriquez. Retrieved enrollment units from 6 rooms back to Room 503."
   },
   { 
     week: "6th Week", 
     dates: "August 17 – 22, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 6TH WEEK (AUGUST 17-22).pdf",
-    description: "Thermal diagnostics and hardware repair in Registrar. Disassembled overheating desktop towers triggering thermal shutdowns, replaced dried thermal compound, cleaned heatsink fins, and resolved continuous BSOD automatic repair loops."
+    description: "Overheating Registrar desktop repairs and scheduled preventive maintenance in CAS Building Room 302 (heavy-duty air-blower cleaning, CPU thermal re-pasting, and admin bloatware removal), plus staging TP-Link Omada network deliveries."
   },
   { 
     week: "7th Week", 
     dates: "August 24 – 29, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 7TH WEEK (AUGUST 24-29).pdf",
-    description: "Deployed and configured high-volume Canon network printing systems for the CPO Unit in the CAS Building. Fabricated and crimped custom Cat6 Ethernet patch cables and verified switch port throughput."
+    description: "Configured a new Canon printer for CPO Unit in CAS Building 3rd floor, initialized replacement hard drives in Windows Disk Management (GPT), unboxed new laptops, and performed failing hard drive recovery in Dentistry Building."
   },
   { 
     week: "8th Week", 
     dates: "August 31 – September 5, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 8TH WEEK (AUGUST 31-SEPTEMBER 5).pdf",
-    description: "Core network rack and data cabinet overhaul. Replaced critical enterprise Automatic Voltage Regulators (AVR) powering departmental switches and patch panels, ensuring uninterrupted power delivery and clean cable dressing."
+    description: "Core network data cabinet AVR replacement serving Registrar switches, PowerLogic P550-MIC PSU diagnostics, Criminology Building unit inventory logging, `ipconfig` VLAN subnet audits, and new NEST Sports Center office HDMI/PC setup."
   },
   { 
     week: "9th Week", 
     dates: "September 7 – 12, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 9TH WEEK (SEPTEMBER 7-12 ).pdf",
-    description: "Multi-campus IT logistics to Rise Tower (Dambana of Fatima). Transported and installed faculty workstations, configured conference room audio-visual systems, and provided live technical assistance for administrative Zoom sessions."
+    description: "Workstation deployment to Rise Tower (Dambana of Fatima), Live Zoom employee portal testing assistance, full-day cable management and hardware servicing across 16 units in the Library computer room, and Dentistry Building internet checks."
   },
   { 
     week: "10th Week", 
     dates: "September 14 – 19, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 10TH WEEK (SEPTEMBER 14-19 ).pdf",
-    description: "Network hardware transmittal and deployment. Managed logistics and structured installation of new network switches for Rise Tower expansion; documented MAC address tables and switch rack port maps."
+    description: "Managed network switch transmittals for Rise Tower, replaced a Registrar hard drive in Dentistry Building, deployed Microsoft 365 in SVB Building, configured an Accountancy Building print server/scanner, and inspected the SVB Blade Server BIOS."
   },
   { 
     week: "11th Week", 
     dates: "September 21 – 26, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 11TH WEEK (SEPTEMBER 21-26)).pdf",
-    description: "Preventative Maintenance (PM) protocol across Main Building computer laboratories. Audited hardware configurations, verified memory modules, ran disk defragmentation/trim utilities, and applied software security updates."
+    description: "Two-day preventive maintenance across Main Building and CAS Building computer labs: recorded hardware specifications per PC, attached new QR asset inventory tags, and cleared paper jams on Dentistry Building printers."
   },
   { 
     week: "12th Week", 
     dates: "September 28 – October 3, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 12TH WEEK (SEPTEMBER 28- OCTOBER 3).pdf",
-    description: "Extensive printer mechanical teardown in Central Placement Office (CAS Building). Cleared internal roller paper jams, inspected gear teeth integrity, aligned feed trays, and verified print resolution."
+    description: "Mechanical teardown of the Central Placement Office printer in CAS Building, Learning Resource Center desk support, Main & CAS Building QR asset tagging, and printing emergency SOS posters."
   },
   { 
     week: "13th Week", 
     dates: "October 5 – 10, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 13TH WEEK (OCTOBER 5 - 10).pdf",
-    description: "PJP Building 3rd floor network switch troubleshooting. Isolated intermittent power dropouts caused by a failing power supply, hot-swapped backup AVR hardware, and restored uninterrupted network connectivity to all floor endpoints."
+    description: "Replaced a faulty AVR restoring PJP 3rd floor switch uplinks, reset and re-assigned AP IPs in LRC 2nd Floor SVB, replaced an overheating AP in Ground Floor LRC, diagnosed AMS Room 204 HDMI runs, and staged peripherals in the Maritime Building."
   },
   { 
     week: "14th Week", 
     dates: "October 12 – 17, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 14TH WEEK (OCTOBER 12-17).pdf",
-    description: "Campus infrastructure support and emergency alert signage production. Supported IT&DS departmental documentation and audited network wall jacks across administrative offices."
+    description: "Mass-printed OLFU SOS Warning Signs distributed across Valenzuela, Antipolo, Cabanatuan, Pampanga, Laguna, Quezon, and Rise Tower campuses; ran Epson L3310 printhead diagnostics; and surveyed NEST Building CCTV camera placements."
   },
   { 
     week: "15th Week", 
     dates: "October 19 – 23, 2026", 
     file: "/OJT/VILLANUEVA WEEKLY REPORT 15TH WEEK (OCTOBER 19-23).pdf",
-    description: "Final operational week and laboratory restoration in PJP Funda Lab. Flushed and revived dried printer nozzles using manual syringe fluid pressure, audited final tool inventory, and completed verified submission of all DTR logs (486 verified hours)."
-  }
-];
-
-const photoLogs = [
-  {
-    title: "Core Workstation Diagnostics & Benchmarking",
-    week: "WEEK 01",
-    dates: "July 13 – 18, 2026",
-    image: "/OJT/OJT_Images/1st week (July 13-18)/617e519a-7276-4cab-a389-0ab17cbb32f2.jfif",
-    caption: "Simultaneous thermal stress tests (FurMark & Cinebench) and hardware audit on desktop units."
-  },
-  {
-    title: "Guidance Office OS Recovery & Deployment",
-    week: "WEEK 02",
-    dates: "July 20 – 25, 2026",
-    image: "/OJT/OJT_Images/2nd week (July 20-25)/1059598f-756d-4191-8d97-446bdc85a5b3.jfif",
-    caption: "Command-line system recovery and legacy network printer driver rollback."
-  },
-  {
-    title: "Campus Enrollment LAN Infrastructure",
-    week: "WEEK 03",
-    dates: "July 27 – Aug 1, 2026",
-    image: "/OJT/OJT_Images/3rd week (July 27-Aug 1)/1feebecc-6d1e-4a8e-938b-fee72b32af65.jfif",
-    caption: "Structured Cat6 cabling and multi-room workstation deployment in PJP & Medical Buildings."
-  },
-  {
-    title: "Registrar Hardware Overhaul & Servicing",
-    week: "WEEK 04",
-    dates: "Aug 3 – 8, 2026",
-    image: "/OJT/OJT_Images/4th week (Aug 3-8)/1b4c809c-5369-4a8e-a0f8-6d6911bd9512.jfif",
-    caption: "Disassembly and hardware replacement for flickering and latency-impacted workstations."
-  },
-  {
-    title: "Thermal Paste Replacement & Heatsink Servicing",
-    week: "WEEK 06",
-    dates: "Aug 17 – 22, 2026",
-    image: "/OJT/OJT_Images/6th week (Aug 17-22)/03584297-d764-43f9-83c8-3a30620207d4.jfif",
-    caption: "Disassembling thermal-throttling desktop towers and resolving BSOD reboot loops."
-  },
-  {
-    title: "Canon High-Volume Printer Integration",
-    week: "WEEK 07",
-    dates: "Aug 24 – 29, 2026",
-    image: "/OJT/OJT_Images/7th Week (Aug 24-29)/1ae48035-121e-4ee8-bf4e-5a18e25bbc30.jfif",
-    caption: "Custom Cat6 patch cord fabrication and high-volume network printer provisioning."
-  },
-  {
-    title: "Enterprise Server Rack & AVR Overhaul",
-    week: "WEEK 08",
-    dates: "Aug 31 – Sep 5, 2026",
-    image: "/OJT/OJT_Images/8th Week (Aug 31-Sep 5)/4be7ba6e-96af-4de5-b6ee-a68274e66227.jfif",
-    caption: "Hot-swapping enterprise Automatic Voltage Regulators for core campus network switches."
-  },
-  {
-    title: "Rise Tower Network Hardware Logistics",
-    week: "WEEK 09",
-    dates: "Sep 7 – 12, 2026",
-    image: "/OJT/OJT_Images/9th Week (Sep 7-12)/0ede7352-44b9-4c3d-8bbd-c09dc13b672f.jfif",
-    caption: "Workstation delivery and audio-visual configuration for faculty conference sessions."
-  },
-  {
-    title: "PJP 3rd Floor Network Switch Diagnostics",
-    week: "WEEK 13",
-    dates: "Oct 5 – 10, 2026",
-    image: "/OJT/OJT_Images/13th Week (Oct 5 - 10)/244886bb-1253-474b-a4b8-fcb0fa9d67d2.jfif",
-    caption: "Isolating power intermittent dropouts and restoring floor-wide endpoint connectivity."
-  },
-  {
-    title: "Final Laboratory Clearance & Tool Inventory",
-    week: "WEEK 15",
-    dates: "Oct 19 – 23, 2026",
-    image: "/OJT/OJT_Images/15th Week (Oct 19-23)/0de7309d-5dde-4262-9ff6-766962d929cb.jfif",
-    caption: "Final tool auditing, printhead ultrasonic flushes, and 486-hour DTR verification."
+    description: "Revived a PJP Funda Lab 4th floor printer using syringe ink flushing, serviced PJP 3rd floor Nursing Registrar PCs, restored 9th floor internet from the 7th floor data cabinet, renewed Microsoft 365 on 11 PCs, and fixed Registrar boot device errors."
   }
 ];
 ---
 
-<BaseLayout title="FIELD OPERATIONS // OJT LOGS">
+<BaseLayout title="OJT Documentation & Logs">
   <div class="container">
     <div class="ark-header-bar">
-      <span class="ark-header-code">SECTOR // 04</span>
-      <h1 class="ark-header-title">ON-THE-JOB TRAINING FIELD LOGS</h1>
+      <span class="ark-header-code">05 // OJT LOGS</span>
+      <h1 class="ark-header-title">ON-THE-JOB TRAINING DOCUMENTATION</h1>
       <div class="ark-hazard-line"></div>
     </div>
 
-    <!-- Overview Banner -->
-    <div class="ark-ojt-banner ark-chamfer-box ark-reticle ark-reveal">
-      <div class="ark-radar-beam"></div>
+    <!-- =========================================================
+         SECTION 1 (FIRST ON PAGE): OLFU COMPANY PROFILE
+         Styled exclusively in OLFU's signature Forest Green & White
+         ========================================================= -->
+    <section class="olfu-profile-card">
+      <div class="olfu-header-band">
+        <div class="olfu-brand-lockup">
+          <div class="olfu-seal-wrap">
+            <img src={olfuSealImage} alt="Our Lady of Fatima University Official Seal" class="olfu-seal-img" />
+          </div>
+          <div class="olfu-title-wrap">
+            <span class="olfu-pill">HOST INSTITUTION • EST. 1967</span>
+            <h2 class="olfu-name">OUR LADY OF FATIMA UNIVERSITY (OLFU)</h2>
+            <p class="olfu-branch">Valenzuela Branch (Flagship Campus) • 120 McArthur Highway, Barangay Marulas, Valenzuela City 1440</p>
+          </div>
+        </div>
+        <button 
+          type="button"
+          class="olfu-preview-btn js-preview-btn"
+          data-doc-title="Our Lady of Fatima University — Company Profile (PDF)"
+          data-doc-file={`${companyProfilePdf}#toolbar=0&navpanes=0`}
+          data-doc-desc="Official institutional profile for Our Lady of Fatima University (Valenzuela Branch), covering university history, motto, vision, mission, core values (R-I-S-E), academic programs, and CHED/ISO recognitions. Preview only."
+          data-is-img="false"
+        >
+          <i class="fa-solid fa-eye"></i> PREVIEW COMPANY PROFILE (PDF)
+        </button>
+      </div>
+
+      <!-- Campus Architectural Banner & Quick Institutional Facts -->
+      <div class="olfu-hero-showcase">
+        <div class="olfu-building-frame">
+          <img src={olfuBuildingImage} alt="Our Lady of Fatima University Valenzuela Main Building Facade" class="olfu-building-img" />
+          <div class="olfu-building-caption">
+            <i class="fa-solid fa-building"></i> OLFU Valenzuela Flagship Campus — McArthur Highway, Marulas
+          </div>
+        </div>
+        <div class="olfu-facts-sidebar">
+          <div class="olfu-fact-item">
+            <span class="olfu-fact-lbl">MOTTO</span>
+            <span class="olfu-fact-val"><em>Veritas et Misericordia</em> (Truth and Compassion)</span>
+          </div>
+          <div class="olfu-fact-item">
+            <span class="olfu-fact-lbl">FOUNDERS</span>
+            <span class="olfu-fact-val">Jose C. Olivares &amp; Dr. Vicente M. Santos Sr.</span>
+          </div>
+          <div class="olfu-fact-item">
+            <span class="olfu-fact-lbl">INSTITUTION TYPE</span>
+            <span class="olfu-fact-val">Private, Non-sectarian, Coeducational Basic &amp; Higher Education</span>
+          </div>
+          <div class="olfu-fact-item">
+            <span class="olfu-fact-lbl">OPERATING HOURS</span>
+            <span class="olfu-fact-val">Monday – Friday, 8:00 AM to 4:00 PM PHT (excl. holidays)</span>
+          </div>
+          <div class="olfu-fact-item">
+            <span class="olfu-fact-lbl">CONTACT &amp; WEB</span>
+            <span class="olfu-fact-val">www.fatima.edu.ph • admissions-val@fatima.edu.ph</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="olfu-content-grid">
+        <div class="olfu-info-panel">
+          <h3><i class="fa-solid fa-building-columns"></i> Introduction &amp; Multi-Campus Reach</h3>
+          <p>
+            Our Lady of Fatima University (OLFU) Valenzuela Campus serves as the flagship campus of one of the leading 
+            private, non-sectarian universities in the Philippines. Founded in 1967 as Our Lady of Fatima Hospital, 
+            the institution grew steadily into a full multi-campus university system spanning Valenzuela, Quezon City, 
+            Antipolo, Pampanga, Cabanatuan, and Laguna.
+          </p>
+          <p>
+            Offering comprehensive education from Preschool and Senior High School (STEM, ABM, HUMSS, GAS) through 
+            Baccalaureate degrees (such as Information Technology, Computer Science, Nursing, Marine Transportation &amp; 
+            Engineering, and Criminology), Medicine, Dentistry, and Graduate degrees (including MIT Systems Administration), 
+            OLFU relies on dependable campus-wide IT infrastructure supported by the <strong>IT&amp;DS Office</strong>.
+          </p>
+        </div>
+
+        <div class="olfu-info-panel">
+          <h3><i class="fa-solid fa-compass"></i> Vision, Mission &amp; Ethics (R-I-S-E)</h3>
+          <p>
+            <strong>Vision:</strong> A premier inclusive university of choice aspiring to improve man as man by 
+            developing individuals through a legacy of excellent education and compassionate value formation.
+          </p>
+          <p>
+            <strong>Mission:</strong> The Our Lady of Fatima University, together with Fatima Medical Science Foundation, Inc., 
+            is dedicated to the improvement of man as man through the holistic formation of individuals imbued with 
+            knowledge, skills, and virtues.
+          </p>
+          <ul class="olfu-values-list">
+            <li><strong>R — Respect:</strong> Courtesy and professionalism toward students, faculty, and administrative offices.</li>
+            <li><strong>I — Integrity:</strong> Accountable handling of university hardware, data privacy, and access credentials.</li>
+            <li><strong>S — Services:</strong> Prompt, reliable desktop and network assistance across all academic units.</li>
+            <li><strong>E — Excellences:</strong> Strict quality assurance in preventative maintenance and technical repairs.</li>
+          </ul>
+        </div>
+
+        <div class="olfu-info-panel">
+          <h3><i class="fa-solid fa-city"></i> Campus Buildings &amp; Facilities Serviced</h3>
+          <p>
+            Throughout the 15-week internship with the <strong>Information Technology and Digital Services (IT&amp;DS)</strong> department, 
+            technical support operations spanned multiple specialized buildings across the Valenzuela campus:
+          </p>
+          <ul class="olfu-values-list">
+            <li><strong>San Vicente Building (SVB):</strong> IT&amp;DS Main Office, Blade Server Room, Ground/2nd Floor Learning Resource Center (LRC), and Access Point infrastructure.</li>
+            <li><strong>PJP Building:</strong> Main Registrar, Registrar Extension, Nursing Registrar, 2nd Floor Enrollment Rooms, Clinic, 3rd Floor Data Switches, and Funda Labs.</li>
+            <li><strong>CAS, Medical &amp; Dentistry Buildings:</strong> Central Placement Office (CPO), Room 302 labs, and 9th Floor Medical Enrollment setups.</li>
+            <li><strong>Rise Tower, Maritime &amp; NEST Buildings:</strong> Dambana ng Fatima faculty setups, Maritime Navigation Bridge Simulator Room, AMS Room 204, and the NEST Sports Center CCTV network.</li>
+          </ul>
+        </div>
+
+        <div class="olfu-info-panel">
+          <h3><i class="fa-solid fa-award"></i> Governance, Accreditations &amp; Workplace Rules</h3>
+          <ul class="olfu-values-list">
+            <li><strong>ISO 9001:2015 Certified:</strong> Externally audited by AJA Registrars, Inc. (October 2018) spanning Basic, Undergraduate, Graduate, and Post-Graduate levels.</li>
+            <li><strong>CHED Autonomous Status:</strong> Conferred in March 2009 for institutional integrity, public accountability, and high licensure board performance.</li>
+            <li><strong>CHED IQuAME Category A(t):</strong> Recognized on February 15, 2009 as a "Mature Teaching Institution" across ICT utilization, student services, and strategic management.</li>
+            <li><strong>IT&amp;DS Protocol &amp; Workplace Rules:</strong> Mandatory preventive maintenance checklists, asset QR tagging, pre-shutdown staff advisories prior to switch/AVR swaps, strict administrator elevation for software changes, and verified DTR/supervisor sign-offs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: INTERNSHIP OVERVIEW & ACCURATE EDTR PREVIEW
+         ========================================================= -->
+    <div class="ark-ojt-banner ark-chamfer-box">
       <div class="ark-ojt-banner-left">
         <div class="ark-banner-badge-row">
-          <span class="ark-pill ark-pill-yellow">DEPLOYMENT SUMMARY // 486 HOURS VERIFIED</span>
-          <div class="ark-barcode">DTR-AUTH-486H</div>
+          <span class="ark-pill ark-pill-amber">INTERNSHIP LOG • 486 CERTIFIED HOURS</span>
+          <span class="ark-pill ark-pill-cyan">BSIT 3-8 • STUDENT NO. 23-3181</span>
         </div>
-        <h2 class="ark-banner-title">OUR LADY OF FATIMA UNIVERSITY — IT&DS</h2>
+        <h2 class="ark-banner-title">IT&amp;DS OFFICE DEPLOYMENT SUMMARY</h2>
         <p class="ark-banner-desc">
-          Official documentation of technical internship operations completed over 15 consecutive weeks (July to October 2026). 
-          Supervised by <strong>Mr. Marlon A. Enriquez</strong> (System Administrator & Site Internship Supervisor). 
-          Covered enterprise computer hardware diagnostics, campus-wide LAN deployments, printer infrastructure maintenance, 
-          and preventative systems engineering totaling <strong>486 verified operational hours</strong>.
+          Completed 15 consecutive weeks of On-the-Job Training from <strong>July 14 to October 23, 2026</strong> 
+          at <strong>Our Lady of Fatima University — IT&amp;DS Main (SVB Building)</strong> under the supervision of 
+          <strong>Mr. Marlon A. Enriquez</strong> (System Administrator). Responsibilities covered hardware diagnostics, 
+          OS recovery, enterprise LAN cabling, network printer servicing, and campus laboratory maintenance, 
+          logging <strong>{edtrData.totalHours} across {edtrData.totalDays} duty days</strong> against the 486-hour requirement.
         </p>
         <div class="ark-banner-previews">
-          <button class="ark-btn js-dtr-preview-btn">
-            <i class="fa-solid fa-table-list"></i> PREVIEW OFFICIAL DTR SUMMARY TABLE
+          <button type="button" class="ark-btn js-dtr-preview-btn">
+            <i class="fa-solid fa-table-list"></i> PREVIEW OFFICIAL EDTR / DTR SUMMARY
           </button>
         </div>
       </div>
 
       <div class="ark-ojt-stats-box">
         <div class="ark-stat-row">
-          <span class="ark-stat-val">486</span>
-          <span class="ark-stat-lbl">VERIFIED OPERATIONAL HOURS</span>
+          <span class="ark-stat-val">486h</span>
+          <span class="ark-stat-lbl">CERTIFIED REQUIREMENT</span>
+        </div>
+        <div class="ark-stat-row">
+          <span class="ark-stat-val ark-stat-cyan">{edtrData.totalHours}</span>
+          <span class="ark-stat-lbl">TOTAL LOGGED ({edtrData.totalDays} DUTY DAYS)</span>
         </div>
         <div class="ark-stat-row">
           <span class="ark-stat-val">15</span>
-          <span class="ark-stat-lbl">CONSECUTIVE WEEKS</span>
-        </div>
-        <div class="ark-stat-row">
-          <span class="ark-stat-val">100%</span>
-          <span class="ark-stat-lbl">OFFICIAL CLEARANCE</span>
+          <span class="ark-stat-lbl">WEEKLY REPORTS SUBMITTED</span>
         </div>
       </div>
     </div>
 
-    <!-- 15-Week Interactive Report Grid with In-Page Preview -->
+    <!-- =========================================================
+         SECTION 3: 15-WEEK PROGRESS REPORTS (PREVIEW ONLY)
+         ========================================================= -->
     <section class="ark-weekly-reports-section">
       <div class="ark-header-bar">
         <span class="ark-header-code">ARCHIVE // 15 WEEKS</span>
-        <h2 class="ark-header-title">WEEKLY PROGRESS LOGS & PREVIEWS</h2>
+        <h2 class="ark-header-title">WEEKLY PROGRESS REPORTS (PREVIEW ONLY)</h2>
         <div class="ark-hazard-line"></div>
       </div>
 
       <div class="ark-weekly-grid">
         {weeklyReports.map((item, idx) => (
-          <div class="ark-weekly-card ark-chamfer-box ark-reveal">
+          <div class="ark-weekly-card ark-chamfer-box">
             <div class="ark-weekly-top-bar">
               <span class="ark-weekly-badge">WEEK {String(idx + 1).padStart(2, '0')}</span>
               <span class="ark-weekly-dates">{item.dates}</span>
@@ -238,9 +296,10 @@ const photoLogs = [
             
             <div class="ark-weekly-footer">
               <button 
+                type="button"
                 class="ark-btn-secondary ark-btn-sm js-preview-btn" 
-                data-doc-title={`${item.week} (${item.dates})`}
-                data-doc-file={item.file}
+                data-doc-title={`${item.week} Weekly Report (${item.dates})`}
+                data-doc-file={`${item.file}#toolbar=0&navpanes=0`}
                 data-doc-desc={item.description}
                 data-is-img="false"
               >
@@ -252,33 +311,144 @@ const photoLogs = [
       </div>
     </section>
 
-    <!-- Photographic Field Evidence Gallery -->
-    <section class="ark-ojt-gallery-section">
+    <!-- =========================================================
+         SECTION 4 (BETWEEN WEEKLY REPORTS & OJT IMAGES):
+         CERTIFICATE OF COMPLETION + ASSESSMENT & LEARNINGS
+         ========================================================= -->
+    <section class="ark-cert-completion-section">
       <div class="ark-header-bar">
-        <span class="ark-header-code">SURVEILLANCE // LOGS</span>
-        <h2 class="ark-header-title">PHOTOGRAPHIC FIELD EVIDENCE ARCHIVE</h2>
+        <span class="ark-header-code">VERIFIED // COMPLETION</span>
+        <h2 class="ark-header-title">CERTIFICATE OF COMPLETION</h2>
         <div class="ark-hazard-line"></div>
       </div>
 
+      <div class="ark-cert-completion-card ark-chamfer-box">
+        <div class="ark-cert-thumb-wrap">
+          <img 
+            src={certificateImage} 
+            alt="Certificate of Completion issued to Zander Rhoi C. Villanueva by Our Lady of Fatima University" 
+            class="ark-cert-thumb-img"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="ark-cert-details">
+          <span class="ark-pill ark-pill-amber">OFFICIAL OJT CERTIFICATION • NOVEMBER 24, 2026</span>
+          <h3 class="ark-cert-heading">486 HOURS OF ON-THE-JOB TRAINING COMPLETED</h3>
+          <p class="ark-cert-copy">
+            Issued by <strong>Our Lady of Fatima University</strong> (120 McArthur Highway, Marulas, Valenzuela City) 
+            certifying that <strong>Mr. Zander Rhoi C. Villanueva</strong> completed <strong>486 hours</strong> 
+            of On-the-Job Training from <strong>July 14 to October 23, 2026</strong> at the Information Technology &amp; 
+            Digital Services (IT&amp;DS) Office, SVB Building.
+          </p>
+          <p class="ark-cert-signatory">
+            <i class="fa-solid fa-signature"></i> Signed &amp; Issued By: <strong>Marlon A. Enriquez</strong> — System Administrator
+          </p>
+          <div class="ark-cert-actions">
+            <button 
+              type="button"
+              class="ark-btn js-preview-btn"
+              data-doc-title="Certificate of Completion — Zander Rhoi C. Villanueva"
+              data-doc-file={certificateImage}
+              data-doc-desc="Official Certification confirming completion of 486 On-The-Job Training hours (July 14 – October 23, 2026) at OLFU IT&DS, issued November 24, 2026 by System Administrator Marlon A. Enriquez. Preview only."
+              data-is-img="true"
+            >
+              <i class="fa-solid fa-eye"></i> PREVIEW CERTIFICATE
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assessment and Learnings (3-4 Paragraphs grounded in Reports & Images) -->
+      <div class="ark-assessment-box ark-chamfer-box">
+        <div class="ark-assessment-header">
+          <span class="ark-pill ark-pill-cyan">REFLECTION • 15-WEEK JOURNEY</span>
+          <h3 class="ark-assessment-title">ASSESSMENT &amp; KEY LEARNINGS</h3>
+        </div>
+
+        <div class="ark-assessment-body">
+          <p>
+            Stepping into the <strong>Our Lady of Fatima University IT&amp;DS Office</strong> during my first week in July 2026 
+            initially felt overwhelming—every academic building had its own offices, lab setups, and urgent support tickets. 
+            Early tasks such as replacing faulty Registrar monitors, testing refurbished desktop units with <strong>HWiNFO64</strong>, 
+            and dismantling clogged printer cartridges taught me how to stay calm, follow structured diagnostic steps, and locate root 
+            causes systematically rather than guessing.
+          </p>
+          <p>
+            Across the middle stretch of my internship, I gained true hands-on confidence across both software recovery and physical hardware 
+            engineering. Whether recovering corrupted Windows bootloaders (error <code>0xc000000e</code>) with Ventoy utilities and CMD, 
+            initializing GPT replacement drives, auditing <strong>PowerLogic P550-MIC</strong> power supplies, or re-pasting overheating processors 
+            in CAS Building and Registrar Extension, classroom theory finally clicked into real-world muscle memory. Maintaining campus printers—from 
+            clearing paper gear jams in the Central Placement Office to syringe-flushing six-month-dried ink lines in PJP Funda Lab—also 
+            reinforced patience and meticulous attention to detail.
+          </p>
+          <p>
+            Equally valuable was learning how enterprise campus networking operates under live demand. During enrollment weeks across PJP 
+            2nd Floor and Medical 9th Floor, as well as later deployments in Rise Tower, the Learning Resource Center, Maritime Simulator Room, 
+            and the SVB Blade Server Room, we traced wall-to-cabinet patch runs, checked VLAN subnets via <code>ipconfig</code>, replaced faulty 
+            rack AVRs and overheating Access Points, and surveyed perimeter CCTV conduits at the NEST Building. I learned that clean cable 
+            management, proper asset QR tagging, and accurate preventive maintenance checklists save hours of future downtime.
+          </p>
+          <p>
+            Above all, working alongside fellow interns under the guidance of System Administrator <strong>Mr. Marlon A. Enriquez</strong> 
+            shaped my professional work ethic. Communicating clearly with university staff before taking switches offline during maintenance, 
+            coordinating rapid campus-wide deployments such as emergency SOS signage distribution, and documenting <strong>486 certified hours</strong> 
+            (516h 16m logged across 62 duty days) taught me accountability, teamwork, and how to deliver dependable IT service in a live institutional environment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: OJT PHOTOGRAPHIC GALLERY (ALL 13 WEEKS, 59 VERIFIED PHOTOS)
+         ========================================================= -->
+    <section class="ark-ojt-gallery-section">
+      <div class="ark-header-bar">
+        <span class="ark-header-code">GALLERY // {photoLogs.length} PHOTOS</span>
+        <h2 class="ark-header-title">INTERNSHIP PHOTO DOCUMENTATION</h2>
+        <div class="ark-hazard-line"></div>
+      </div>
+
+      <!-- Interactive Week Filter Strip -->
+      <div class="ark-gallery-controls">
+        <div class="ark-gallery-filters">
+          <button type="button" class="ark-filter-btn active" data-week-filter="ALL">
+            ALL WEEKS ({photoLogs.length})
+          </button>
+          {uniquePhotoWeeks.map(wk => {
+            const count = photoLogs.filter(p => p.week === wk).length;
+            return (
+              <button type="button" class="ark-filter-btn" data-week-filter={wk}>
+                {wk} ({count})
+              </button>
+            );
+          })}
+        </div>
+        <span class="ark-pill ark-pill-cyan" id="ark-photo-filter-status">
+          SHOWING {photoLogs.length} OF {photoLogs.length} PHOTOS
+        </span>
+      </div>
+
       <div class="ark-gallery-grid">
-        {photoLogs.map(photo => (
-          <div class="ark-gallery-card ark-chamfer-box ark-reveal">
+        {photoLogs.map((photo, index) => (
+          <div class="ark-gallery-card ark-chamfer-box" data-photo-week={photo.week}>
             <div class="ark-gallery-thumb-wrap">
               <img src={photo.image} alt={photo.title} class="ark-gallery-img" loading="lazy" />
-              <div class="ark-thumb-scanlines"></div>
               <span class="ark-gallery-tag">{photo.week}</span>
             </div>
             <div class="ark-gallery-info">
+              <span class="ark-gallery-date">{photo.dates}</span>
               <h4 class="ark-gallery-title">{photo.title}</h4>
               <p class="ark-gallery-caption">{photo.caption}</p>
               <button 
-                class="ark-btn-secondary ark-btn-sm js-preview-btn"
-                data-doc-title={`${photo.title} // ${photo.week}`}
+                type="button"
+                class="ark-btn-secondary ark-btn-sm js-photo-preview-btn"
+                data-photo-index={index}
+                data-doc-title={`${photo.title} (${photo.week} • ${photo.dates})`}
                 data-doc-file={photo.image}
                 data-doc-desc={photo.caption}
-                data-is-img="true"
               >
-                <i class="fa-solid fa-magnifying-glass-plus"></i> INSPECT PHOTO RECORD
+                <i class="fa-solid fa-magnifying-glass-plus"></i> PREVIEW PHOTO
               </button>
             </div>
           </div>
@@ -286,69 +456,129 @@ const photoLogs = [
       </div>
     </section>
 
-    <!-- In-Page Tactical Document & Photo Preview Modal -->
+    <!-- =========================================================
+         ENLARGED IN-PAGE PREVIEW MODAL (PDF / IMAGE / EDTR SUMMARY)
+         ========================================================= -->
     <div class="ark-modal-backdrop" id="ark-preview-modal" aria-hidden="true">
-      <div class="ark-modal-dialog ark-chamfer-box ark-reticle">
+      <div class="ark-modal-dialog ark-chamfer-box">
         <div class="ark-modal-header">
           <div class="ark-modal-title-group">
-            <span class="ark-pill ark-pill-yellow">TELEMETRY PREVIEW // VERIFIED</span>
+            <span class="ark-pill ark-pill-yellow">DOCUMENT PREVIEW (READ ONLY)</span>
             <h3 class="ark-modal-title" id="ark-modal-doc-title">Document Title</h3>
           </div>
-          <button class="ark-modal-close" id="ark-modal-close-btn" aria-label="Close preview">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+          <div class="ark-modal-controls">
+            <div id="ark-photo-nav-controls" class="ark-photo-nav" style="display:none;">
+              <button type="button" class="ark-btn-secondary ark-btn-sm" id="ark-photo-prev-btn">
+                <i class="fa-solid fa-chevron-left"></i> PREV
+              </button>
+              <span class="ark-photo-counter" id="ark-photo-counter">1 / {photoLogs.length}</span>
+              <button type="button" class="ark-btn-secondary ark-btn-sm" id="ark-photo-next-btn">
+                NEXT <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+            <button type="button" class="ark-modal-close" id="ark-modal-close-btn" aria-label="Close preview">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
         </div>
 
         <div class="ark-modal-meta-box">
           <p class="ark-modal-desc" id="ark-modal-doc-desc">Document description details...</p>
         </div>
 
-        <!-- Frame Wrappers -->
-        <div class="ark-modal-frame-wrapper" id="ark-modal-frame-wrapper">
+        <div class="ark-modal-frame-wrapper" id="ark-modal-frame-wrapper" oncontextmenu="return false;">
           <iframe id="ark-modal-iframe" src="" class="ark-modal-iframe" title="Document Preview"></iframe>
-          <img id="ark-modal-img" src="" alt="Photo Preview" class="ark-modal-img" style="display:none;" />
-          
-          <!-- DTR Summary Interactive Table -->
+          <img id="ark-modal-img" src="" alt="Preview Image" class="ark-modal-img" style="display:none;" />
+
+          <!-- Authentic EDTR_OJT_2026.xlsx Interactive Read-Only View -->
           <div id="ark-modal-dtr-table" class="ark-modal-dtr-wrap" style="display:none;">
             <div class="ark-dtr-header-block">
-              <h4>DAILY TIME RECORD SUMMARY (OFFICIAL AUDIT)</h4>
-              <p><strong>Institution:</strong> OUR LADY OF FATIMA UNIVERSITY (IT&DS)</p>
-              <p><strong>Campus Address:</strong> 120 McArthur Highway, Marulas, Valenzuela City</p>
-              <p><strong>Supervisor:</strong> Mr. Marlon A. Enriquez (System Administrator)</p>
-              <p><strong>Total Verified Hours:</strong> 486 Operational Hours (July 13 – October 23, 2026)</p>
+              <div>
+                <h4>ELECTRONIC DAILY TIME RECORD (EDTR_OJT_2026)</h4>
+                <p><strong>Intern:</strong> {edtrData.intern} &nbsp;|&nbsp; <strong>Student No.:</strong> {edtrData.studentNo} &nbsp;|&nbsp; <strong>Course:</strong> {edtrData.courseSection}</p>
+                <p><strong>School:</strong> {edtrData.school}</p>
+                <p><strong>Host Company:</strong> {edtrData.hostCompany}</p>
+                <p><strong>Supervisor:</strong> {edtrData.supervisor} &nbsp;|&nbsp; <strong>Required:</strong> {edtrData.requiredHours} &nbsp;|&nbsp; <strong>Total Logged:</strong> {edtrData.totalHours} ({edtrData.totalDays} duty days)</p>
+              </div>
+              <div class="ark-dtr-tabs">
+                <button type="button" class="ark-filter-btn active" data-dtr-tab="weekly">15-WEEK SUMMARY</button>
+                <button type="button" class="ark-filter-btn" data-dtr-tab="daily">FULL 62-DAY LOG</button>
+              </div>
             </div>
-            <div class="ark-dtr-table-scroll">
+
+            <!-- Tab 1: 15-Week Breakdown -->
+            <div id="ark-dtr-panel-weekly" class="ark-dtr-table-scroll">
               <table class="ark-dtr-table">
                 <thead>
                   <tr>
-                    <th>Date</th>
-                    <th>Time In</th>
-                    <th>Time Out</th>
-                    <th>Total Hours</th>
+                    <th>Week</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Days Worked</th>
+                    <th>Week Hours</th>
+                    <th>Cumulative Hours</th>
+                    <th>% of 486h Req</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>July 13, 2026</td><td>7:55 AM</td><td>8:05 PM</td><td>11 hrs 10 mins</td></tr>
-                  <tr><td>July 14, 2026</td><td>7:55 AM</td><td>8:05 PM</td><td>11 hrs 10 mins</td></tr>
-                  <tr><td>July 15, 2026</td><td>7:55 AM</td><td>8:05 PM</td><td>11 hrs 10 mins</td></tr>
-                  <tr><td>July 16, 2026</td><td>7:50 AM</td><td>8:05 PM</td><td>11 hrs 15 mins</td></tr>
-                  <tr><td>July 17, 2026</td><td>7:55 AM</td><td>8:00 PM</td><td>11 hrs 05 mins</td></tr>
-                  <tr><td>July 18, 2026</td><td>7:55 AM</td><td>7:00 PM</td><td>10 hrs 05 mins</td></tr>
-                  <tr><td>July 20, 2026</td><td>7:55 AM</td><td>8:00 PM</td><td>11 hrs 05 mins</td></tr>
-                  <tr><td>July 21, 2026</td><td>8:05 AM</td><td>7:00 PM</td><td>9 hrs 55 mins</td></tr>
-                  <tr><td>July 22, 2026</td><td>7:55 AM</td><td>5:30 PM</td><td>8 hrs 35 mins</td></tr>
-                  <tr><td>July 23, 2026</td><td>7:55 AM</td><td>5:10 PM</td><td>8 hrs 15 mins</td></tr>
-                  <tr><td>July 24, 2026</td><td>8:05 AM</td><td>5:10 PM</td><td>7 hrs 05 mins</td></tr>
-                  <tr><td>July 27, 2026</td><td>8:10 AM</td><td>8:30 PM</td><td>10 hrs 20 mins</td></tr>
-                  <tr><td>August 03, 2026</td><td>8:15 AM</td><td>8:10 PM</td><td>10 hrs 55 mins</td></tr>
-                  <tr><td>August 15, 2026</td><td>8:05 AM</td><td>8:45 PM</td><td>11 hrs 40 mins</td></tr>
-                  <tr><td>August 24, 2026</td><td>8:20 AM</td><td>6:10 PM</td><td>8 hrs 50 mins</td></tr>
-                  <tr><td>September 07, 2026</td><td>8:20 AM</td><td>5:00 PM</td><td>7 hrs 40 mins</td></tr>
-                  <tr><td>September 14, 2026</td><td>8:30 AM</td><td>5:15 PM</td><td>7 hrs 45 mins</td></tr>
-                  <tr><td>September 28, 2026</td><td>8:30 AM</td><td>5:20 PM</td><td>7 hrs 50 mins</td></tr>
-                  <tr><td>October 05, 2026</td><td>8:55 AM</td><td>5:15 PM</td><td>7 hrs 20 mins</td></tr>
-                  <tr><td>October 19, 2026</td><td>8:40 AM</td><td>5:05 PM</td><td>7 hrs 25 mins</td></tr>
-                  <tr class="ark-dtr-total-row"><td colspan="3"><strong>CUMULATIVE OPERATIONAL HOURS</strong></td><td><strong>486 HOURS</strong></td></tr>
+                  {edtrData.weekly.map(w => (
+                    <tr>
+                      <td><strong>{w.week}</strong></td>
+                      <td>{w.from}</td>
+                      <td>{w.to}</td>
+                      <td>{w.days}</td>
+                      <td>{w.hours}</td>
+                      <td>{w.cumulative}</td>
+                      <td>{w.pct}</td>
+                    </tr>
+                  ))}
+                  <tr class="ark-dtr-total-row">
+                    <td colspan="3"><strong>TOTAL VERIFIED ATTENDANCE (WEEKS 1–15)</strong></td>
+                    <td><strong>{edtrData.totalDays} days</strong></td>
+                    <td><strong>{edtrData.totalHours}</strong></td>
+                    <td><strong>{edtrData.totalHours}</strong></td>
+                    <td><strong>106.2%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Tab 2: Full 62-Day Daily Entries -->
+            <div id="ark-dtr-panel-daily" class="ark-dtr-table-scroll" style="display:none;">
+              <table class="ark-dtr-table">
+                <thead>
+                  <tr>
+                    <th>Week</th>
+                    <th>Date</th>
+                    <th>Day</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                    <th>Break</th>
+                    <th>Sat Bonus</th>
+                    <th>Extra</th>
+                    <th>Total Hours</th>
+                    <th>Remarks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {edtrData.daily.map(d => (
+                    <tr>
+                      <td>{d.week}</td>
+                      <td>{d.date}</td>
+                      <td>{d.day}</td>
+                      <td>{d.timeIn}</td>
+                      <td>{d.timeOut}</td>
+                      <td>{d.breakHrs}</td>
+                      <td>{d.satBonus}</td>
+                      <td>{d.extraHrs}</td>
+                      <td><strong>{d.total}</strong></td>
+                      <td>{d.remarks || '—'}</td>
+                    </tr>
+                  ))}
+                  <tr class="ark-dtr-total-row">
+                    <td colspan="8"><strong>CUMULATIVE LOGGED HOURS ({edtrData.totalDays} DUTY DAYS)</strong></td>
+                    <td colspan="2"><strong>{edtrData.totalHours}</strong></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -364,16 +594,32 @@ const photoLogs = [
   const closeBtn = document.getElementById('ark-modal-close-btn');
   const modalTitle = document.getElementById('ark-modal-doc-title');
   const modalDesc = document.getElementById('ark-modal-doc-desc');
-  const modalIframe = document.getElementById('ark-modal-iframe') as HTMLIFrameElement;
-  const modalImg = document.getElementById('ark-modal-img') as HTMLImageElement;
+  const modalIframe = document.getElementById('ark-modal-iframe') as HTMLIFrameElement | null;
+  const modalImg = document.getElementById('ark-modal-img') as HTMLImageElement | null;
   const modalDtr = document.getElementById('ark-modal-dtr-table');
-  const previewBtns = document.querySelectorAll('.js-preview-btn');
-  const dtrBtn = document.querySelector('.js-dtr-preview-btn');
+  const photoNav = document.getElementById('ark-photo-nav-controls');
+  const photoCounter = document.getElementById('ark-photo-counter');
+  const prevPhotoBtn = document.getElementById('ark-photo-prev-btn');
+  const nextPhotoBtn = document.getElementById('ark-photo-next-btn');
 
-  function openPreview(title: string, file: string, desc: string, isImg: boolean, isDtr = false) {
+  const previewBtns = document.querySelectorAll('.js-preview-btn');
+  const photoBtns = Array.from(document.querySelectorAll('.js-photo-preview-btn'));
+  const weekFilterBtns = document.querySelectorAll('[data-week-filter]');
+  const galleryCards = Array.from(document.querySelectorAll('.ark-gallery-card'));
+  const photoFilterStatus = document.getElementById('ark-photo-filter-status');
+
+  const dtrBtn = document.querySelector('.js-dtr-preview-btn');
+  const dtrTabBtns = document.querySelectorAll('[data-dtr-tab]');
+  const dtrWeeklyPanel = document.getElementById('ark-dtr-panel-weekly');
+  const dtrDailyPanel = document.getElementById('ark-dtr-panel-daily');
+
+  let currentPhotoIdx = 0;
+
+  function openPreview(title: string, file: string, desc: string, isImg: boolean, isDtr = false, showPhotoNav = false) {
     if (!modal) return;
     if (modalTitle) modalTitle.textContent = title;
     if (modalDesc) modalDesc.textContent = desc;
+    if (photoNav) photoNav.style.display = showPhotoNav ? 'flex' : 'none';
 
     if (isDtr) {
       if (modalIframe) modalIframe.style.display = 'none';
@@ -400,6 +646,17 @@ const photoLogs = [
     document.body.style.overflow = 'hidden';
   }
 
+  function showPhotoAtIndex(idx: number) {
+    if (photoBtns.length === 0) return;
+    currentPhotoIdx = (idx + photoBtns.length) % photoBtns.length;
+    const btn = photoBtns[currentPhotoIdx];
+    const title = btn.getAttribute('data-doc-title') || 'Photo Preview';
+    const file = btn.getAttribute('data-doc-file') || '';
+    const desc = btn.getAttribute('data-doc-desc') || '';
+    if (photoCounter) photoCounter.textContent = `${currentPhotoIdx + 1} / ${photoBtns.length}`;
+    openPreview(title, file, desc, true, false, true);
+  }
+
   function closePreview() {
     if (!modal) return;
     modal.classList.remove('active');
@@ -409,18 +666,72 @@ const photoLogs = [
     document.body.style.overflow = '';
   }
 
+  // Week filter controls for photo gallery
+  weekFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      weekFilterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const selectedWeek = btn.getAttribute('data-week-filter') || 'ALL';
+      let visibleCount = 0;
+
+      galleryCards.forEach(card => {
+        const el = card as HTMLElement;
+        const wk = el.getAttribute('data-photo-week');
+        if (selectedWeek === 'ALL' || selectedWeek === wk) {
+          el.style.display = 'flex';
+          visibleCount++;
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      if (photoFilterStatus) {
+        photoFilterStatus.textContent = `SHOWING ${visibleCount} OF ${galleryCards.length} PHOTOS`;
+      }
+    });
+  });
+
   previewBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const title = btn.getAttribute('data-doc-title') || 'Document Preview';
       const file = btn.getAttribute('data-doc-file') || '';
       const desc = btn.getAttribute('data-doc-desc') || '';
       const isImg = btn.getAttribute('data-is-img') === 'true';
-      openPreview(title, file, desc, isImg, false);
+      openPreview(title, file, desc, isImg, false, false);
     });
   });
 
+  photoBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-photo-index') || '0');
+      showPhotoAtIndex(idx);
+    });
+  });
+
+  prevPhotoBtn?.addEventListener('click', () => showPhotoAtIndex(currentPhotoIdx - 1));
+  nextPhotoBtn?.addEventListener('click', () => showPhotoAtIndex(currentPhotoIdx + 1));
+
   dtrBtn?.addEventListener('click', () => {
-    openPreview('Official Daily Time Record (DTR) Summary', '', 'Cumulative time record breakdown verified by Mr. Marlon A. Enriquez (System Administrator). Total: 486 verified hours across 15 consecutive weeks.', false, true);
+    openPreview(
+      'Official EDTR Summary — Zander Rhoi C. Villanueva',
+      '',
+      'Read-only preview of EDTR_OJT_2026.xlsx covering all 15 weeks (62 duty days, 516h 16m total logged vs. 486h requirement) supervised by Mr. Marlon A. Enriquez.',
+      false,
+      true,
+      false
+    );
+  });
+
+  dtrTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      dtrTabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.getAttribute('data-dtr-tab');
+      if (dtrWeeklyPanel && dtrDailyPanel) {
+        dtrWeeklyPanel.style.display = tab === 'weekly' ? 'block' : 'none';
+        dtrDailyPanel.style.display = tab === 'daily' ? 'block' : 'none';
+      }
+    });
   });
 
   closeBtn?.addEventListener('click', closePreview);
@@ -430,39 +741,258 @@ const photoLogs = [
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal?.classList.contains('active')) {
-      closePreview();
+    if (!modal?.classList.contains('active')) return;
+    if (e.key === 'Escape') closePreview();
+    if (photoNav && photoNav.style.display !== 'none') {
+      if (e.key === 'ArrowLeft') showPhotoAtIndex(currentPhotoIdx - 1);
+      if (e.key === 'ArrowRight') showPhotoAtIndex(currentPhotoIdx + 1);
     }
   });
 </script>
 
 <style>
+  /* =========================================================
+     OLFU COMPANY PROFILE — DEDICATED OLFU GREEN & WHITE THEME
+     ========================================================= */
+  .olfu-profile-card {
+    background: linear-gradient(145deg, #0b4624 0%, #08331a 100%);
+    border: 2px solid #228b22;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 36px;
+    color: #f4faf6;
+    box-shadow: 0 16px 40px -14px rgba(11, 70, 36, 0.55);
+  }
+
+  .olfu-header-band {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 22px;
+  }
+
+  .olfu-brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .olfu-seal-wrap {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 4px;
+    border: 2px solid #cde8d6;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  }
+
+  .olfu-seal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  .olfu-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: #ffffff;
+    color: #0b4624;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .olfu-name {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+  }
+
+  .olfu-branch {
+    font-size: 0.9rem;
+    color: #cde8d6;
+    margin-top: 4px;
+  }
+
+  .olfu-preview-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    background: #ffffff;
+    color: #0b4624;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-radius: 6px;
+    border: 2px solid #d7ede0;
+    transition: var(--ark-transition);
+  }
+
+  .olfu-preview-btn:hover {
+    background: #e6f4ea;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .olfu-hero-showcase {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .olfu-building-frame {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.24);
+    background: #062814;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .olfu-building-img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+  }
+
+  .olfu-building-caption {
+    padding: 8px 14px;
+    background: rgba(6, 40, 20, 0.95);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #d7ede0;
+    letter-spacing: 0.04em;
+  }
+
+  .olfu-facts-sidebar {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .olfu-fact-item {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 6px;
+  }
+
+  .olfu-fact-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .olfu-fact-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: #a7dfba;
+    letter-spacing: 0.08em;
+  }
+
+  .olfu-fact-val {
+    font-size: 0.85rem;
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .olfu-content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .olfu-info-panel {
+    background: #f8fbf9;
+    color: #143321;
+    border: 1px solid #cce3d4;
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .olfu-info-panel h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0b4624;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid #d4eadc;
+    padding-bottom: 6px;
+  }
+
+  .olfu-info-panel p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #1e3f2b;
+    margin-bottom: 10px;
+  }
+
+  .olfu-info-panel p:last-child {
+    margin-bottom: 0;
+  }
+
+  .olfu-values-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #1e3f2b;
+  }
+
+  /* =========================================================
+     INTERNSHIP SUMMARY BANNER & STATS
+     ========================================================= */
   .ark-ojt-banner {
-    padding: 36px;
-    margin-bottom: 40px;
+    padding: 32px;
+    margin-bottom: 44px;
     background: var(--ark-bg-card);
     display: grid;
     grid-template-columns: 1fr 280px;
     gap: 32px;
     align-items: center;
-    position: relative;
-    overflow: hidden;
   }
 
   .ark-banner-badge-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
     margin-bottom: 8px;
   }
 
   .ark-banner-title {
     font-family: var(--font-heading);
-    font-size: 1.6rem;
+    font-size: 1.55rem;
     font-weight: 700;
     color: var(--ark-text-bright);
-    margin: 12px 0 8px;
+    margin: 10px 0 8px;
     text-transform: uppercase;
   }
 
@@ -470,7 +1000,7 @@ const photoLogs = [
     font-size: 0.92rem;
     color: var(--ark-text-body);
     line-height: 1.7;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
 
   .ark-banner-previews {
@@ -482,7 +1012,8 @@ const photoLogs = [
   .ark-ojt-stats-box {
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-subtle);
-    padding: 24px;
+    border-radius: 8px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -495,21 +1026,30 @@ const photoLogs = [
 
   .ark-stat-val {
     font-family: var(--font-display);
-    font-size: 2.2rem;
+    font-size: 2.1rem;
     font-weight: 800;
-    color: var(--ark-yellow);
-    line-height: 1;
+    color: var(--ark-amber);
+    line-height: 1.05;
+  }
+
+  .ark-stat-val.ark-stat-cyan {
+    color: var(--ark-cyan);
+    font-size: 1.85rem;
   }
 
   .ark-stat-lbl {
     font-family: var(--font-mono);
     font-size: 0.68rem;
     color: var(--ark-text-muted);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
   }
 
-  /* Weekly Reports Grid */
-  .ark-weekly-reports-section, .ark-ojt-gallery-section {
+  /* =========================================================
+     WEEKLY REPORTS GRID
+     ========================================================= */
+  .ark-weekly-reports-section,
+  .ark-cert-completion-section,
+  .ark-ojt-gallery-section {
     margin-top: 48px;
   }
 
@@ -524,12 +1064,9 @@ const photoLogs = [
     background: var(--ark-bg-card);
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--ark-border-mid);
-    transition: var(--ark-transition);
   }
 
   .ark-weekly-card:hover {
-    border-color: var(--ark-yellow);
     transform: translateY(-2px);
   }
 
@@ -544,10 +1081,10 @@ const photoLogs = [
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 700;
-    color: var(--ark-bg-base);
+    color: #0b0f17;
     background: var(--ark-yellow);
-    padding: 2px 8px;
-    clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+    padding: 3px 9px;
+    border-radius: 4px;
   }
 
   .ark-weekly-dates {
@@ -557,9 +1094,9 @@ const photoLogs = [
   }
 
   .ark-weekly-desc-preview {
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     color: var(--ark-text-body);
-    line-height: 1.5;
+    line-height: 1.55;
     margin-bottom: 16px;
     flex: 1;
   }
@@ -573,7 +1110,114 @@ const photoLogs = [
     font-size: 0.8rem;
   }
 
-  /* Gallery Grid */
+  /* =========================================================
+     CERTIFICATE OF COMPLETION & ASSESSMENT SECTION
+     ========================================================= */
+  .ark-cert-completion-card {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 28px;
+    padding: 28px;
+    align-items: center;
+    background: var(--ark-bg-card);
+    margin-bottom: 24px;
+  }
+
+  .ark-cert-thumb-wrap {
+    border: 2px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .ark-cert-thumb-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .ark-cert-heading {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--ark-text-bright);
+    margin: 12px 0 10px;
+    text-transform: uppercase;
+  }
+
+  .ark-cert-copy {
+    font-size: 0.92rem;
+    color: var(--ark-text-body);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .ark-cert-signatory {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ark-cyan);
+    margin-bottom: 20px;
+  }
+
+  /* Assessment & Learnings Box */
+  .ark-assessment-box {
+    padding: 30px;
+    background: var(--ark-bg-card);
+    border-left: 3px solid var(--ark-cyan);
+  }
+
+  .ark-assessment-header {
+    margin-bottom: 16px;
+  }
+
+  .ark-assessment-title {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--ark-text-bright);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .ark-assessment-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ark-assessment-body p {
+    font-size: 0.93rem;
+    color: var(--ark-text-body);
+    line-height: 1.75;
+  }
+
+  .ark-assessment-body code {
+    font-family: var(--font-mono);
+    background: var(--ark-bg-surface);
+    color: var(--ark-amber);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.84em;
+  }
+
+  /* =========================================================
+     PHOTO GALLERY CONTROLS & GRID
+     ========================================================= */
+  .ark-gallery-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .ark-gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
   .ark-gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -584,7 +1228,6 @@ const photoLogs = [
     background: var(--ark-bg-card);
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--ark-border-mid);
     overflow: hidden;
   }
 
@@ -611,14 +1254,15 @@ const photoLogs = [
     position: absolute;
     top: 8px;
     left: 8px;
-    background: rgba(10, 11, 14, 0.85);
+    background: rgba(11, 15, 23, 0.88);
     border: 1px solid var(--ark-yellow);
-    color: var(--ark-yellow);
+    border-radius: 4px;
+    color: var(--ark-amber);
     font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-size: 0.66rem;
     font-weight: 700;
     padding: 2px 8px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
   }
 
   .ark-gallery-info {
@@ -628,33 +1272,42 @@ const photoLogs = [
     flex: 1;
   }
 
+  .ark-gallery-date {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ark-text-muted);
+    margin-bottom: 4px;
+  }
+
   .ark-gallery-title {
     font-family: var(--font-heading);
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     font-weight: 700;
     color: var(--ark-text-bright);
     margin-bottom: 6px;
   }
 
   .ark-gallery-caption {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--ark-text-body);
     line-height: 1.5;
     margin-bottom: 14px;
     flex: 1;
   }
 
-  /* Modal Dialog */
+  /* =========================================================
+     ENLARGED TALLER IN-PAGE PREVIEW MODAL
+     ========================================================= */
   .ark-modal-backdrop {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(10, 11, 14, 0.88);
-    backdrop-filter: blur(10px);
+    background: rgba(11, 15, 23, 0.9);
+    backdrop-filter: blur(8px);
     z-index: 10000;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 16px;
   }
 
   .ark-modal-backdrop.active {
@@ -662,39 +1315,62 @@ const photoLogs = [
   }
 
   .ark-modal-dialog {
-    width: 100%;
-    max-width: 960px;
-    max-height: 90vh;
+    width: 95vw;
+    max-width: 1100px;
+    height: 94vh;
+    max-height: 94vh;
     background: var(--ark-bg-card);
-    border: 2px solid var(--ark-yellow);
+    border: 1px solid var(--ark-yellow);
+    border-radius: 10px;
     display: flex;
     flex-direction: column;
-    padding: 28px;
-    box-shadow: 0 0 40px var(--ark-yellow-glow);
+    padding: 18px 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
   }
 
   .ark-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 14px;
+    gap: 12px;
+    margin-bottom: 10px;
   }
 
   .ark-modal-title {
     font-family: var(--font-heading);
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     font-weight: 700;
     color: var(--ark-text-bright);
     margin-top: 4px;
     text-transform: uppercase;
   }
 
+  .ark-modal-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ark-photo-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ark-photo-counter {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ark-amber);
+    padding: 0 4px;
+  }
+
   .ark-modal-close {
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-mid);
+    border-radius: 6px;
     color: var(--ark-text-bright);
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -710,21 +1386,23 @@ const photoLogs = [
   .ark-modal-meta-box {
     background: var(--ark-bg-surface);
     border: 1px solid var(--ark-border-subtle);
-    padding: 12px 16px;
-    margin-bottom: 16px;
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin-bottom: 10px;
   }
 
   .ark-modal-desc {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--ark-text-body);
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   .ark-modal-frame-wrapper {
     flex: 1;
-    height: 60vh;
+    min-height: 0;
     border: 1px solid var(--ark-border-mid);
-    background: #000;
+    border-radius: 6px;
+    background: #0d1117;
     overflow-y: auto;
   }
 
@@ -738,33 +1416,44 @@ const photoLogs = [
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: #000;
+    background: #090d14;
   }
 
-  /* DTR Summary Table Styling */
+  /* EDTR Summary Modal Table */
   .ark-modal-dtr-wrap {
     padding: 20px;
     background: var(--ark-bg-surface);
   }
 
   .ark-dtr-header-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
     margin-bottom: 16px;
     border-bottom: 1px solid var(--ark-border-subtle);
-    padding-bottom: 12px;
+    padding-bottom: 14px;
   }
 
   .ark-dtr-header-block h4 {
     font-family: var(--font-heading);
-    font-size: 1.2rem;
-    color: var(--ark-yellow);
+    font-size: 1.25rem;
+    color: var(--ark-amber);
     margin-bottom: 6px;
   }
 
   .ark-dtr-header-block p {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     color: var(--ark-text-body);
     margin-bottom: 3px;
+  }
+
+  .ark-dtr-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .ark-dtr-table-scroll {
@@ -775,40 +1464,44 @@ const photoLogs = [
     width: 100%;
     border-collapse: collapse;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .ark-dtr-table th {
     background: var(--ark-bg-base);
-    color: var(--ark-yellow);
-    padding: 8px 12px;
+    color: var(--ark-amber);
+    padding: 9px 10px;
     text-align: left;
     border: 1px solid var(--ark-border-mid);
+    white-space: nowrap;
   }
 
   .ark-dtr-table td {
-    padding: 8px 12px;
+    padding: 7px 10px;
     border: 1px solid var(--ark-border-subtle);
     color: var(--ark-text-body);
   }
 
   .ark-dtr-table tr:hover {
-    background: rgba(255, 230, 0, 0.04);
+    background: rgba(245, 158, 11, 0.05);
   }
 
   .ark-dtr-total-row td {
     background: var(--ark-yellow-dim);
-    color: var(--ark-yellow);
+    color: var(--ark-amber);
     font-weight: 700;
     border-top: 2px solid var(--ark-yellow);
   }
 
   @media (max-width: 900px) {
-    .ark-ojt-banner {
+    .olfu-hero-showcase,
+    .olfu-content-grid,
+    .ark-ojt-banner,
+    .ark-cert-completion-card {
       grid-template-columns: 1fr;
     }
     .ark-modal-dialog {
-      padding: 16px;
+      padding: 14px;
     }
   }
 </style>

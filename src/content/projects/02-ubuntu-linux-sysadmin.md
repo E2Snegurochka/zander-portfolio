@@ -1,6 +1,6 @@
 ---
 title: "Ubuntu Linux System Administration & Infrastructure Lab"
-operationCode: "OP-02 // SYSAD-TELEMETRY"
+operationCode: "PROJECT 02"
 tagline: "Comprehensive Linux server administration experiments covering storage management, bash scripting, and user permission controls"
 category: "System Administration"
 techStack: ["Ubuntu Linux", "Bash / Shell Scripting", "Storage Management", "CLI Administration", "WMIC"]
@@ -10,7 +10,7 @@ coverImage: "/System_Admin_Documentation/Experiment2/Config1.png"
 order: 2
 ---
 
-## 1. Mission Briefing
+## 1. Project Overview
 A comprehensive series of 4 intensive system administration laboratory experiments and activities executed on Ubuntu Linux and Windows CLI environments. The project covers foundational UNIX principles, advanced shell scripting, storage partition management, package repository maintenance, and user authentication policies.
 
 ## 2. Experimental Modules Executed

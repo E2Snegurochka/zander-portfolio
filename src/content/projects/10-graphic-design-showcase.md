@@ -1,6 +1,6 @@
 ---
 title: "Digital Art & Graphic Design Showcase"
-operationCode: "OP-10 // GRAPHIC-LAB"
+operationCode: "PROJECT 10"
 tagline: "Collection of Photoshop grunge posters, manga book covers, and digital artworks"
 category: "Graphic Art"
 techStack: ["Adobe Photoshop", "Ibis Paint", "Smart Objects", "Poster Design"]
@@ -10,7 +10,7 @@ coverImage: "/assets/JUDGEMENT SLASH.png"
 order: 10
 ---
 
-## 1. Mission Briefing
+## 1. Project Overview
 A curated visual showcase of graphic design experiments, smart object layering studies, manga cover mockups, and digital illustrations produced using Adobe Photoshop and Ibis Paint. Includes the *Judgment Slash* grunge design poster, *Steel Ball Run* manga book cover mockup, *Tara Kape Tayo* coffee poster, and *MT Fuji* layer compositions.
 
 ## 2. Visual Artifact Archive
